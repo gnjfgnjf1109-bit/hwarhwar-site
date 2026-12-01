@@ -695,15 +695,18 @@ select.inp{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.
 .lec-chip-sub{display:block;font-weight:700;font-size:10.5px;line-height:1.35;opacity:.75;margin-top:1px}
 .lec-chip.k-ipdaese{background:rgba(192,86,60,.11);color:#9E412B}
 .lec-chip.k-jajumam{background:rgba(169,130,47,.16);color:#7A5C18}
+.lec-chip.k-challenge{background:rgba(20,98,79,.1);color:#14624F}
 .lec-dots{display:none;gap:3px}
 .lec-dots i{display:block;width:5px;height:5px;border-radius:50%}
 .lec-dots i.k-ipdaese{background:var(--coral)}
 .lec-dots i.k-jajumam{background:var(--gold)}
+.lec-dots i.k-challenge{background:var(--green)}
 .lec-legend{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:12.5px;font-weight:800;color:#6B7280;margin:-4px 2px 0}
 .lec-legend > span{display:inline-flex;align-items:center;gap:6px}
 .lec-legend i{width:8px;height:8px;border-radius:50%;display:block;flex:none}
 .lec-legend i.k-ipdaese{background:var(--coral)}
 .lec-legend i.k-jajumam{background:var(--gold)}
+.lec-legend i.k-challenge{background:var(--green)}
 .lec-legend .lec-tip{margin-left:auto;font-weight:600;font-size:12px;color:#8A8377}
 
 .lec-sec{display:grid;gap:12px}
@@ -732,6 +735,7 @@ select.inp{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.
 .lec-time{display:inline-flex;align-items:center;font-size:12px;font-weight:900;letter-spacing:-.01em;padding:3px 9px;border-radius:999px}
 .lec-time.k-ipdaese{background:rgba(192,86,60,.12);color:#9E412B}
 .lec-time.k-jajumam{background:rgba(169,130,47,.16);color:#7A5C18}
+.lec-time.k-challenge{background:rgba(20,98,79,.11);color:#14624F}
 .lec-empty{
   display:grid;justify-items:center;gap:6px;padding:28px 16px;text-align:center;grid-column:1 / -1;
   background:var(--cream);border:1.5px dashed rgba(24,24,27,.14);border-radius:12px;
@@ -1674,13 +1678,30 @@ select.inp{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.
      · date  : 'YYYY-MM-DD'
      · start : 'HH:MM'  (종일 일정은 start 대신 allDay:true)
      · title : 화면에 그대로 보이는 강의명
-     · kind  : 'ipdaese'(입대세) | 'jajumam'(자주맘) — 배지·점 색 구분
+     · kind  : 'ipdaese'(입대세) | 'jajumam'(자주맘) | 'challenge'(임장챌린지) — 배지·점 색 구분
      · place : (선택) 장소 등 짧은 메모 — 일정 카드에 함께 표시됩니다.
+     · short : (선택) 달력 칸 안에만 짧게 보일 이름 — 일정 카드에는 title 이 그대로 보입니다.
+     ---------------------------------------------------------
+     매주 같은 요일 반복 일정은 lecWeekly(시작일, 끝일, 일정) 로 펼쳐 넣습니다.
+       lecWeekly('2027-01-07','2027-12-30',{start:'19:00', title:'…', kind:'…'})
      ========================================================= */
   var LECTURE_KINDS = {
     ipdaese:{name:'입대세'},
-    jajumam:{name:'자주맘'}
+    jajumam:{name:'자주맘'},
+    challenge:{name:'임장챌린지'}
   };
+  /* 시작일 ~ 끝일(포함)까지 같은 요일(시작일의 요일)에 한 주 간격으로 일정을 펼칩니다. */
+  function lecWeekly(from, until, base){
+    var out = [], d = new Date(+from.slice(0,4), +from.slice(5,7) - 1, +from.slice(8,10));
+    var end = new Date(+until.slice(0,4), +until.slice(5,7) - 1, +until.slice(8,10));
+    for (; d <= end; d.setDate(d.getDate() + 7)){
+      var ev = {};
+      for (var k in base) ev[k] = base[k];
+      ev.date = ymdOf(d);
+      out.push(ev);
+    }
+    return out;
+  }
   var LECTURE_EVENTS = [
     { date:'2026-12-03', start:'12:00', title:'입대세 라이브', kind:'ipdaese' },
     { date:'2026-12-06', start:'14:00', title:'자주맘(법인 특강)', kind:'jajumam' },
@@ -1690,7 +1711,11 @@ select.inp{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.
     { date:'2027-01-14', start:'12:00', title:'입대세 라이브', kind:'ipdaese' },
     { date:'2027-01-21', start:'12:00', title:'입대세 라이브', kind:'ipdaese' },
     { date:'2027-01-28', start:'12:00', title:'입대세 라이브', kind:'ipdaese' }
-  ];
+  ].concat(
+    /* 2027-01-07(목)부터 매주 목요일 19:00 — 임장 챌린지 영상 업로드 (2027년 연간. 이후로 늘리려면 끝 날짜만 바꾸면 됩니다) */
+    lecWeekly('2027-01-07', '2027-12-30',
+      { start:'19:00', title:'임장 챌린지 영상 업로드', short:'임장챌린지', kind:'challenge' })
+  );
 
   var LEC_DOW = ['일','월','화','수','목','금','토'];
   var lecRoot = null, lecState = null;
@@ -1711,6 +1736,7 @@ select.inp{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.
     var t = ev.title, detail = '';
     var mm = /^(.*?)\(([^)]+)\)\s*$/.exec(t);
     if (mm){ t = mm[1].trim(); detail = mm[2].trim(); }
+    if (ev.short){ t = ev.short; detail = ''; }
     if (ev.allDay) return { main: t, detail: detail };
     var hm = (ev.start || '').split(':');
     var h = parseInt(hm[0], 10);
