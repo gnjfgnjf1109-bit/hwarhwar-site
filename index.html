@@ -670,8 +670,8 @@ select.inp{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.
 .lec-dow span.is-sat{color:#3E5F86}
 .lec-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 .lec-day{
-  position:relative;display:flex;flex-direction:column;gap:5px;min-height:94px;min-width:0;
-  padding:6px 6px 8px;text-align:left;background:#fff;
+  position:relative;display:flex;flex-direction:column;gap:5px;min-height:86px;min-width:0;
+  padding:6px 6px 7px;text-align:left;background:#fff;
   border:1.5px solid rgba(24,24,27,.06);border-radius:11px;
 }
 .lec-day.is-out{background:rgba(255,255,255,.3);border-color:transparent}
@@ -686,10 +686,10 @@ select.inp{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.
 .lec-day.is-sat .lec-dnum{color:#3E5F86}
 .lec-day.is-today .lec-dnum{background:var(--coral);color:#fff}
 .lec-day.is-sel{border-color:var(--coral);box-shadow:0 0 0 3px rgba(192,86,60,.13)}
-.lec-chips{display:flex;flex-direction:column;gap:3px;min-width:0}
+.lec-chips{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}
 .lec-chip{
-  display:block;font-size:10.5px;font-weight:800;line-height:1.4;letter-spacing:-.02em;
-  padding:2px 5px;border-radius:6px;word-break:keep-all;overflow-wrap:anywhere;
+  display:inline-block;max-width:100%;font-size:10.5px;font-weight:800;line-height:1.45;letter-spacing:-.02em;
+  padding:2px 6px;border-radius:6px;word-break:keep-all;overflow-wrap:anywhere;
 }
 .lec-chip.k-ipdaese{background:rgba(192,86,60,.11);color:#9E412B}
 .lec-chip.k-jajumam{background:rgba(169,130,47,.16);color:#7A5C18}
