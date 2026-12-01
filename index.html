@@ -691,6 +691,8 @@ select.inp{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.
   display:inline-block;max-width:100%;font-size:10.5px;font-weight:800;line-height:1.45;letter-spacing:-.02em;
   padding:2px 6px;border-radius:6px;word-break:keep-all;overflow-wrap:anywhere;
 }
+.lec-chip-main{display:block}
+.lec-chip-sub{display:block;font-weight:700;font-size:10px;line-height:1.35;opacity:.75;margin-top:1px}
 .lec-chip.k-ipdaese{background:rgba(192,86,60,.11);color:#9E412B}
 .lec-chip.k-jajumam{background:rgba(169,130,47,.16);color:#7A5C18}
 .lec-dots{display:none;gap:3px}
@@ -1681,10 +1683,10 @@ select.inp{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.
   };
   var LECTURE_EVENTS = [
     { date:'2026-12-03', start:'12:00', title:'입대세 라이브', kind:'ipdaese' },
-    { date:'2026-12-06', start:'14:00', title:'자주맘(세무사포함 강의)', kind:'jajumam' },
+    { date:'2026-12-06', start:'14:00', title:'자주맘(법인 특강)', kind:'jajumam' },
     { date:'2026-12-10', start:'12:00', title:'입대세 라이브', kind:'ipdaese' },
     { date:'2026-12-17', start:'12:00', title:'입대세 라이브', kind:'ipdaese' },
-    { date:'2026-12-19', allDay:true, title:'자주맘(부의로드맵)', kind:'jajumam' },
+    { date:'2026-12-19', start:'14:00', title:'자주맘(부의로드맵)', kind:'jajumam' },
     { date:'2027-01-14', start:'12:00', title:'입대세 라이브', kind:'ipdaese' },
     { date:'2027-01-21', start:'12:00', title:'입대세 라이브', kind:'ipdaese' },
     { date:'2027-01-28', start:'12:00', title:'입대세 라이브', kind:'ipdaese' }
@@ -1706,11 +1708,14 @@ select.inp{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.
     return LECTURE_EVENTS.filter(function(ev){ return ev.date.indexOf(pre) === 0; }).sort(lecSortFn);
   }
   function lecChip(ev){
-    if (ev.allDay) return ev.title;
+    var t = ev.title, detail = '';
+    var mm = /^(.*?)\(([^)]+)\)\s*$/.exec(t);
+    if (mm){ t = mm[1].trim(); detail = mm[2].trim(); }
+    if (ev.allDay) return { main: t, detail: detail };
     var hm = (ev.start || '').split(':');
     var h = parseInt(hm[0], 10);
     var label = (hm[1] && hm[1] !== '00') ? h + ':' + hm[1] : h + '시';
-    return label + ' ' + ev.title.replace(/\(.*$/, '').trim();
+    return { main: label + ' ' + t, detail: detail };
   }
 
   function lecRender(){
@@ -1744,7 +1749,9 @@ select.inp{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.
       var inner = '<span class="lec-dnum">' + dObj.getDate() + '</span>';
       if (evs.length){
         inner += '<span class="lec-chips">' + evs.map(function(ev){
-          return '<span class="lec-chip k-' + ev.kind + '">' + lecEsc(lecChip(ev)) + '</span>';
+          var ch = lecChip(ev);
+          return '<span class="lec-chip k-' + ev.kind + '"><span class="lec-chip-main">' + lecEsc(ch.main) + '</span>'
+            + (ch.detail ? '<span class="lec-chip-sub">' + lecEsc(ch.detail) + '</span>' : '') + '</span>';
         }).join('') + '</span>';
         inner += '<span class="lec-dots">' + evs.slice(0, 3).map(function(ev){
           return '<i class="k-' + ev.kind + '"></i>';
