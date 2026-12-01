@@ -1761,7 +1761,7 @@ select.inp{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.
       var dow = dt.getDay();
       var dowCls = dow === 0 ? 'is-sun' : (dow === 6 ? 'is-sat' : '');
       return '<div class="lec-card' + (lecState.sel === ev.date ? ' is-sel' : '') + '" data-lec-card="' + ev.date + '">'
-        + '<span class="lec-when"><b>' + dt.getDate() + '</b><small class="' + dowCls + '">' + (+p[1]) + '월 ' + LEC_DOW[dow] + '</small></span>'
+        + '<span class="lec-when"><b>' + dt.getDate() + '</b><small class="' + dowCls + '">' + LEC_DOW[dow] + '</small></span>'
         + '<span class="lec-main">'
         +   '<span class="lec-name">' + lecEsc(ev.title) + '</span>'
         +   '<span class="lec-meta"><span class="lec-time k-' + ev.kind + '">' + lecTime(ev) + '</span>'
