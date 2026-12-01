@@ -559,6 +559,12 @@ select.inp{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.
 .advice li::before{content:"";position:absolute;left:0;top:.72em;width:5px;height:2px;background:var(--coral)}
 .modal-note{font-size:13px;line-height:1.8;color:#6B7280;margin-top:18px;border-top:1.5px solid var(--line);padding-top:14px;font-weight:500}
 .modal-note b{color:#3B4657;font-weight:800}
+.modal-sub{font-size:15px;line-height:1.7;color:#5A6472;font-weight:600;margin-top:9px;max-width:44em}
+/* 강의 캘린더 모달 */
+.cal-frame{border:1.5px solid var(--line-2);border-radius:14px;overflow:hidden;background:var(--cream)}
+.cal-frame iframe{display:block;width:100%;height:520px;border:0;border-radius:14px}
+.cal-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px}
+.cal-actions .btn{font-size:15.5px;padding:14px 26px;min-height:52px}
 
 /* ===== Reveal ===== */
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
@@ -622,6 +628,10 @@ select.inp{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.
   .about-letter{font-size:16.5px}
   .about-letter .lead{font-size:20px}
   .tl-item{grid-template-columns:54px 1fr;gap:12px}
+  .modal-sub{font-size:14px}
+  .cal-frame iframe{height:420px}
+  .cal-actions{gap:10px}
+  .cal-actions .btn{width:100%;font-size:15.5px}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001ms !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
@@ -734,7 +744,7 @@ select.inp{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.
           <span class="door-cta">무료로 시작하기 <i aria-hidden="true">→</i></span>
         </a>
 
-        <a class="door door-2 reveal" id="door-lecture" href="https://bujajido.com/" target="_blank" rel="noopener">
+        <a class="door door-2 reveal" id="door-lecture" href="#lecture-calendar" data-modal="lecture" role="button" aria-haspopup="dialog">
           <span class="door-top"><span class="door-num">02</span><span class="door-tag">부자지도닷컴</span></span>
           <h3>오프라인 강의</h3>
           <p class="door-sub">특강 · 7주 정규강의 · 부자지도닷컴</p>
@@ -744,7 +754,7 @@ select.inp{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.
             <li>7주 정규강의</li>
             <li>일정 · 신청은 부자지도닷컴</li>
           </ul>
-          <span class="door-cta">일정 · 신청 보기 <i aria-hidden="true">→</i></span>
+          <span class="door-cta">강의 캘린더 보기 <i aria-hidden="true">→</i></span>
         </a>
 
         <a class="door door-3 reveal" id="door-mentoring" href="https://bujajido.com/web/106?wmod=detail&amp;idx=165" target="_blank" rel="noopener">
@@ -1008,6 +1018,7 @@ select.inp{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.
       <div>
         <p class="eyebrow" id="modalEyebrow">Free tool</p>
         <h3 id="modalTitle">도구</h3>
+        <p class="modal-sub" id="modalSub" hidden></p>
       </div>
       <button class="modal-close" id="modalClose" aria-label="닫기">✕</button>
     </div>
@@ -1414,11 +1425,24 @@ select.inp{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.
 
   /* ---------- modal plumbing ---------- */
   var modal = $('#modal'), modalBody = $('#modalBody'), modalTitle = $('#modalTitle'),
-      modalEyebrow = $('#modalEyebrow'), closeBtn = $('#modalClose'), lastFocus = null;
+      modalEyebrow = $('#modalEyebrow'), modalSub = $('#modalSub'), closeBtn = $('#modalClose'), lastFocus = null;
+
+  var calendarEmbed = 'https://calendar.google.com/calendar/embed?src=6719ba3eb93defaec343f73cdc8620f8eff83eac502deca7d10824fd00b0c8e1%40group.calendar.google.com&ctz=Asia%2FSeoul&showTitle=0&showPrint=0&showTabs=1&showCalendars=0&showTz=0&bgcolor=%23FDFBF7';
+  var lectureHTML =
+      '<div class="cal-frame">'
+    +   '<iframe src="' + calendarEmbed + '" title="훨훨 강의 캘린더 (Google Calendar)" style="border:0;width:100%;border-radius:14px" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>'
+    + '</div>'
+    + '<div class="cal-actions">'
+    +   '<a class="btn btn-outline" href="https://calendar.google.com/calendar/r?cid=6719ba3eb93defaec343f73cdc8620f8eff83eac502deca7d10824fd00b0c8e1%40group.calendar.google.com" target="_blank" rel="noopener">내 구글 캘린더에 추가</a>'
+    +   '<a class="btn btn-primary" href="https://bujajido.com/" target="_blank" rel="noopener">부자지도닷컴에서 신청하기 <span class="ar" aria-hidden="true">→</span></a>'
+    + '</div>'
+    + '<p class="modal-note"><b>안내</b> — 일정은 훨훨강의 캘린더에서 실시간으로 올라옵니다. 일정을 누르면 장소·시간 등 상세 내용을 볼 수 있고, 정규강의·특강 신청과 결제는 부자지도닷컴에서 진행됩니다. 다음 달 일정은 캘린더 상단의 ‹ › 로 넘겨 보세요.</p>';
+
   var tools = {
     budget:{title:'내 집 마련 예산 진단기', eyebrow:'Free tool 01 · Budget', html:budgetHTML, init:toolBudget},
     fund:{title:'자금조달계획서 자동 계산기', eyebrow:'Free tool 02 · Funding plan', html:fundHTML, init:toolFund},
-    tax:{title:'취득세 간이 계산기', eyebrow:'Free tool 03 · Acquisition tax', html:taxHTML, init:toolTax}
+    tax:{title:'취득세 간이 계산기', eyebrow:'Free tool 03 · Acquisition tax', html:taxHTML, init:toolTax},
+    lecture:{title:'훨훨 강의 캘린더', eyebrow:'Lecture calendar', sub:'오프라인 정규강의 · 기업·기관 특강 일정이 실시간으로 업데이트됩니다.', html:lectureHTML, init:function(){}}
   };
 
   function openModal(key){
@@ -1426,6 +1450,8 @@ select.inp{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.
     lastFocus = document.activeElement;
     modalEyebrow.textContent = t.eyebrow;
     modalTitle.textContent = t.title;
+    if (t.sub){ modalSub.textContent = t.sub; modalSub.hidden = false; }
+    else { modalSub.textContent = ''; modalSub.hidden = true; }
     modalBody.innerHTML = t.html;
     modal.classList.add('is-open');
     document.body.classList.add('is-locked');
@@ -1439,7 +1465,7 @@ select.inp{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
   $$('[data-modal]').forEach(function(btn){
-    btn.addEventListener('click', function(){ openModal(btn.getAttribute('data-modal')); });
+    btn.addEventListener('click', function(e){ e.preventDefault(); openModal(btn.getAttribute('data-modal')); });
   });
   closeBtn.addEventListener('click', closeModal);
   modal.addEventListener('mousedown', function(e){ if (e.target === modal) closeModal(); });
