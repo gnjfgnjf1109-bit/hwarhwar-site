@@ -1709,11 +1709,11 @@ select.inp{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.
     { date:'2026-12-06', start:'14:00', title:'자주맘(법인 특강)', kind:'jajumam' },
     { date:'2026-12-10', start:'12:00', title:'입대세 라이브', kind:'ipdaese' },
     { date:'2026-12-17', start:'12:00', title:'입대세 라이브', kind:'ipdaese' },
-    { date:'2026-12-19', start:'14:00', title:'자주맘(부의로드맵)', kind:'jajumam' },
-    { date:'2027-01-14', start:'12:00', title:'입대세 라이브', kind:'ipdaese' },
-    { date:'2027-01-21', start:'12:00', title:'입대세 라이브', kind:'ipdaese' },
-    { date:'2027-01-28', start:'12:00', title:'입대세 라이브', kind:'ipdaese' }
+    { date:'2026-12-19', start:'14:00', title:'자주맘(부의로드맵)', kind:'jajumam' }
   ].concat(
+    /* 2027-01-14(목)부터 매주 목요일 12:00 — 입대세 라이브 (1/7은 휴강, 2027년 연간) */
+    lecWeekly('2027-01-14', '2027-12-30',
+      { start:'12:00', title:'입대세 라이브', kind:'ipdaese' }),
     /* 2027-01-07(목)부터 매주 목요일 19:00 — 임장 챌린지 영상 업로드 (2027년 연간. 이후로 늘리려면 끝 날짜만 바꾸면 됩니다) */
     lecWeekly('2027-01-07', '2027-12-30',
       { start:'19:00', title:'임장 챌린지 영상 업로드', short:'임장챌린지', kind:'challenge' })
