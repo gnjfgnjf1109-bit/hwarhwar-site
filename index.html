@@ -254,38 +254,40 @@ body.is-locked .menu-btn span:nth-child(2){transform:translateX(-50%) translateY
 .portrait-cut{
   display:block;width:100%;height:auto;
   filter:
-    drop-shadow(0 0 1px rgba(255,255,255,.95))
-    drop-shadow(0 0 8px rgba(201,169,97,.50))
-    drop-shadow(0 0 20px rgba(201,169,97,.20))
-    drop-shadow(0 22px 34px rgba(96,74,40,.17));
+    drop-shadow(0 0 1px rgba(255,255,255,1))
+    drop-shadow(0 0 2.5px rgba(255,252,244,.95))
+    drop-shadow(0 0 9px rgba(198,162,84,.62))
+    drop-shadow(0 0 24px rgba(198,162,84,.26))
+    drop-shadow(0 22px 34px rgba(96,74,40,.18));
   transition:transform .9s var(--ease),filter .9s var(--ease);
 }
 .portrait-stage:hover .portrait-cut{
   transform:translateY(-8px);
   filter:
     drop-shadow(0 0 1px rgba(255,255,255,1))
-    drop-shadow(0 0 10px rgba(201,169,97,.62))
-    drop-shadow(0 0 26px rgba(201,169,97,.26))
-    drop-shadow(0 28px 42px rgba(96,74,40,.20));
+    drop-shadow(0 0 3px rgba(255,252,244,1))
+    drop-shadow(0 0 11px rgba(198,162,84,.75))
+    drop-shadow(0 0 30px rgba(198,162,84,.32))
+    drop-shadow(0 28px 42px rgba(96,74,40,.22));
 }
 
 /* 『입지 센스』 — 인물과 겹치지 않는 독립 북 카드 */
 .book-plate{
   position:relative;z-index:3;
   display:flex;align-items:center;gap:14px;
-  padding:12px 22px 12px 12px;border-radius:20px;
-  background:linear-gradient(152deg,#ffffff 0%,#FDF9F1 55%,#F9F1E2 100%);
-  border:1px solid rgba(169,130,47,.34);
-  box-shadow:0 28px 46px -28px rgba(24,24,27,.40),0 1px 0 rgba(255,255,255,.95) inset;
+  padding:13px 24px 13px 13px;border-radius:20px;
+  background:linear-gradient(152deg,#ffffff 0%,#FEFBF4 55%,#FBF4E6 100%);
+  border:1px solid rgba(169,130,47,.42);
+  box-shadow:0 30px 50px -26px rgba(24,24,27,.46),0 2px 6px -4px rgba(24,24,27,.18),0 1px 0 rgba(255,255,255,.95) inset;
   transition:transform .5s var(--ease),box-shadow .5s var(--ease),border-color .5s;
 }
 .book-plate:hover{transform:translateY(-4px);border-color:rgba(169,130,47,.58);box-shadow:0 34px 54px -28px rgba(24,24,27,.46),0 1px 0 rgba(255,255,255,.95) inset}
-.book-plate-cover{display:block;width:56px;flex:none;border-radius:6px;overflow:hidden;box-shadow:0 12px 22px -12px rgba(24,24,27,.85)}
+.book-plate-cover{display:block;width:62px;flex:none;border-radius:6px;overflow:hidden;box-shadow:0 14px 24px -12px rgba(24,24,27,.9)}
 .book-plate-cover img{display:block;width:100%;height:auto}
 .book-plate-text{display:flex;flex-direction:column;gap:2px;text-align:left}
 .book-plate-kicker{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:900}
-.book-plate-text b{font-size:16.5px;font-weight:900;letter-spacing:-.03em;color:var(--ink);white-space:nowrap;line-height:1.25}
-.book-plate-sub{font-size:12.5px;font-weight:800;color:#7C7466;letter-spacing:-.01em;white-space:nowrap}
+.book-plate-text b{font-size:17.5px;font-weight:900;letter-spacing:-.03em;color:var(--ink);white-space:nowrap;line-height:1.25}
+.book-plate-sub{font-size:13px;font-weight:800;color:#7C7466;letter-spacing:-.01em;white-space:nowrap}
 
 /* ===== Section shell ===== */
 .section{padding:clamp(64px,7.5vw,104px) 0}
