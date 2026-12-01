@@ -640,10 +640,105 @@ select.inp{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.
 .modal-note b{color:#3B4657;font-weight:800}
 .modal-sub{font-size:15px;line-height:1.7;color:#5A6472;font-weight:600;margin-top:9px;max-width:44em}
 /* 강의 캘린더 모달 */
-.cal-frame{border:1.5px solid var(--line-2);border-radius:14px;overflow:hidden;background:var(--cream)}
-.cal-frame iframe{display:block;width:100%;height:520px;border:0;border-radius:14px}
-.cal-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px}
-.cal-actions .btn{font-size:15.5px;padding:14px 26px;min-height:52px}
+.modal-panel.is-wide{max-width:1010px}
+.lec{display:grid;gap:18px}
+.lec-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.lec-nav{display:flex;align-items:center;gap:8px}
+.lec-arrow{
+  width:40px;height:40px;flex:none;border-radius:50%;border:1.5px solid var(--line-2);
+  display:grid;place-items:center;font-size:11px;font-weight:900;color:var(--ink);
+  transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease),transform .2s var(--ease);
+}
+.lec-arrow:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.lec-arrow:active{transform:scale(.94)}
+.lec-month{
+  font-family:var(--serif);font-size:21px;font-weight:700;letter-spacing:-.02em;color:var(--ink);
+  padding:0 4px;min-width:8.8em;text-align:center;white-space:nowrap;
+}
+.lec-month em{font-style:normal;color:var(--coral)}
+.lec-today{
+  font-size:13px;font-weight:900;letter-spacing:-.01em;color:#3B4657;white-space:nowrap;
+  padding:9px 15px;border-radius:999px;border:1.5px solid var(--line-2);
+  transition:border-color .3s var(--ease),color .3s var(--ease),background .3s var(--ease);
+}
+.lec-today:hover{border-color:var(--coral);color:var(--coral-deep);background:rgba(192,86,60,.06)}
+
+.lec-cal{background:var(--cream);border:1.5px solid rgba(24,24,27,.09);border-radius:16px;padding:14px}
+.lec-dow{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:7px}
+.lec-dow span{font-size:11.5px;font-weight:900;letter-spacing:.12em;color:#8A8377;text-align:center}
+.lec-dow span.is-sun{color:#C0563C}
+.lec-dow span.is-sat{color:#3E5F86}
+.lec-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.lec-day{
+  position:relative;display:flex;flex-direction:column;gap:5px;min-height:94px;min-width:0;
+  padding:6px 6px 8px;text-align:left;background:#fff;
+  border:1.5px solid rgba(24,24,27,.06);border-radius:11px;
+}
+.lec-day.is-out{background:rgba(255,255,255,.3);border-color:transparent}
+.lec-day.is-out .lec-dnum{color:#C6BFB1}
+.lec-day.has-ev{cursor:pointer;transition:border-color .28s var(--ease),box-shadow .28s var(--ease),transform .28s var(--ease)}
+.lec-day.has-ev:hover{border-color:rgba(169,130,47,.55);box-shadow:0 10px 22px -18px rgba(24,24,27,.7);transform:translateY(-1px)}
+.lec-dnum{
+  font-size:13px;font-weight:900;letter-spacing:-.02em;line-height:1;color:#4A5566;
+  display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:8px;flex:none;
+}
+.lec-day.is-sun .lec-dnum{color:#C0563C}
+.lec-day.is-sat .lec-dnum{color:#3E5F86}
+.lec-day.is-today .lec-dnum{background:var(--coral);color:#fff}
+.lec-day.is-sel{border-color:var(--coral);box-shadow:0 0 0 3px rgba(192,86,60,.13)}
+.lec-chips{display:flex;flex-direction:column;gap:3px;min-width:0}
+.lec-chip{
+  display:block;font-size:10.5px;font-weight:800;line-height:1.4;letter-spacing:-.02em;
+  padding:2px 5px;border-radius:6px;word-break:keep-all;overflow-wrap:anywhere;
+}
+.lec-chip.k-ipdaese{background:rgba(192,86,60,.11);color:#9E412B}
+.lec-chip.k-jajumam{background:rgba(169,130,47,.16);color:#7A5C18}
+.lec-dots{display:none;gap:3px}
+.lec-dots i{display:block;width:5px;height:5px;border-radius:50%}
+.lec-dots i.k-ipdaese{background:var(--coral)}
+.lec-dots i.k-jajumam{background:var(--gold)}
+.lec-legend{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:12.5px;font-weight:800;color:#6B7280;margin:-4px 2px 0}
+.lec-legend > span{display:inline-flex;align-items:center;gap:6px}
+.lec-legend i{width:8px;height:8px;border-radius:50%;display:block;flex:none}
+.lec-legend i.k-ipdaese{background:var(--coral)}
+.lec-legend i.k-jajumam{background:var(--gold)}
+.lec-legend .lec-tip{margin-left:auto;font-weight:600;font-size:12px;color:#8A8377}
+
+.lec-sec{display:grid;gap:12px}
+.lec-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:10px;border-bottom:1.5px solid var(--line-2)}
+.lec-sec-head h4{font-size:16px;font-weight:900;letter-spacing:-.03em;color:var(--ink);display:flex;align-items:baseline;gap:9px}
+.lec-sec-head h4 small{font-family:var(--serif);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.lec-sec-head span{font-size:12.5px;font-weight:800;color:#8A8377;flex:none}
+.lec-list{display:grid;gap:9px}
+.lec-card{
+  display:grid;grid-template-columns:58px 1fr;gap:14px;align-items:center;
+  padding:13px 15px;background:#fff;border:1.5px solid rgba(24,24,27,.09);border-radius:12px;
+  transition:border-color .28s var(--ease),box-shadow .28s var(--ease),background .28s var(--ease);
+}
+.lec-card:hover{border-color:rgba(169,130,47,.5);box-shadow:0 12px 26px -22px rgba(24,24,27,.65)}
+.lec-card.is-sel{border-color:var(--coral);background:#FFFBF6;box-shadow:0 0 0 3px rgba(192,86,60,.1)}
+.lec-card.is-flash{animation:lecFlash 1.1s var(--ease)}
+@keyframes lecFlash{0%{box-shadow:0 0 0 0 rgba(192,86,60,.34)}100%{box-shadow:0 0 0 12px rgba(192,86,60,0)}}
+.lec-when{display:grid;justify-items:center;gap:3px;padding-right:14px;border-right:1.5px dashed rgba(24,24,27,.14)}
+.lec-when b{font-family:var(--serif);font-size:24px;font-weight:700;line-height:1;letter-spacing:-.03em;color:var(--ink)}
+.lec-when small{font-size:10.5px;font-weight:900;letter-spacing:.06em;color:#8A8377;white-space:nowrap}
+.lec-when small.is-sun{color:#C0563C}
+.lec-when small.is-sat{color:#3E5F86}
+.lec-main{display:grid;gap:6px;min-width:0}
+.lec-name{font-size:16.5px;font-weight:900;letter-spacing:-.03em;line-height:1.45;color:var(--ink);word-break:keep-all}
+.lec-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;font-weight:700;color:#6B7280}
+.lec-time{display:inline-flex;align-items:center;font-size:12px;font-weight:900;letter-spacing:-.01em;padding:3px 9px;border-radius:999px}
+.lec-time.k-ipdaese{background:rgba(192,86,60,.12);color:#9E412B}
+.lec-time.k-jajumam{background:rgba(169,130,47,.16);color:#7A5C18}
+.lec-empty{
+  display:grid;justify-items:center;gap:6px;padding:28px 16px;text-align:center;
+  background:var(--cream);border:1.5px dashed rgba(24,24,27,.14);border-radius:12px;
+}
+.lec-empty b{font-size:14.5px;font-weight:900;color:#3B4657}
+.lec-empty p{font-size:13px;font-weight:600;color:#7B8494;line-height:1.7}
+.lec-actions{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:2px}
+.lec-actions .btn{font-size:15.5px;padding:14px 26px;min-height:52px}
+.lec-actions p{font-size:12.5px;font-weight:600;color:#7B8494;line-height:1.7}
 
 /* ===== Reveal ===== */
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
@@ -723,9 +818,32 @@ select.inp{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.
   .step{grid-template-columns:64px 1fr;gap:10px}
   .ladder-eyebrow{letter-spacing:.2em;font-size:11px}
   .modal-sub{font-size:14px}
-  .cal-frame iframe{height:420px}
-  .cal-actions{gap:10px}
-  .cal-actions .btn{width:100%;font-size:15.5px}
+}
+/* 강의 캘린더 — 모바일: 날짜 도트 + 전체 일정 카드 */
+@media (max-width:760px){
+  .lec{gap:15px}
+  .lec-month{font-size:19px;min-width:0;padding:0 2px}
+  .lec-arrow{width:36px;height:36px}
+  .lec-today{padding:8px 13px;font-size:12.5px}
+  .lec-cal{padding:9px}
+  .lec-dow{gap:2px;margin-bottom:5px}
+  .lec-dow span{font-size:10.5px;letter-spacing:.06em}
+  .lec-grid{gap:2px}
+  .lec-day{min-height:48px;padding:4px 2px;align-items:center;justify-content:center;gap:3px;border-radius:9px;border-width:1px}
+  .lec-dnum{font-size:12.5px;width:22px;height:22px}
+  .lec-chips{display:none}
+  .lec-dots{display:flex}
+  .lec-legend{gap:12px;font-size:12px;margin-top:0}
+  .lec-legend .lec-tip{display:none}
+  .lec-sec-head h4{font-size:15px}
+  .lec-sec-head h4 small{font-size:10.5px;letter-spacing:.1em}
+  .lec-card{grid-template-columns:46px 1fr;gap:11px;padding:12px 13px}
+  .lec-when{padding-right:11px}
+  .lec-when b{font-size:20px}
+  .lec-name{font-size:15.5px;line-height:1.45}
+  .lec-meta{font-size:12px;gap:6px}
+  .lec-actions{flex-direction:column;align-items:stretch;gap:9px;text-align:center}
+  .lec-actions .btn{width:100%}
 }
 @media (max-width:420px){
   .about-sign{gap:10px}
@@ -1539,24 +1657,218 @@ select.inp{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.
 
   /* ---------- modal plumbing ---------- */
   var modal = $('#modal'), modalBody = $('#modalBody'), modalTitle = $('#modalTitle'),
-      modalEyebrow = $('#modalEyebrow'), modalSub = $('#modalSub'), closeBtn = $('#modalClose'), lastFocus = null;
+      modalEyebrow = $('#modalEyebrow'), modalSub = $('#modalSub'), closeBtn = $('#modalClose'),
+      modalPanel = $('.modal-panel'), lastFocus = null;
 
-  var calendarEmbed = 'https://calendar.google.com/calendar/embed?src=6719ba3eb93defaec343f73cdc8620f8eff83eac502deca7d10824fd00b0c8e1%40group.calendar.google.com&ctz=Asia%2FSeoul&showTitle=0&showPrint=0&showTabs=1&showCalendars=0&showTz=0&bgcolor=%23FDFBF7';
-  var lectureHTML =
-      '<div class="cal-frame">'
-    +   '<iframe src="' + calendarEmbed + '" title="훨훨 강의 캘린더 (Google Calendar)" style="border:0;width:100%;border-radius:14px" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>'
-    + '</div>'
-    + '<div class="cal-actions">'
-    +   '<a class="btn btn-outline" href="https://calendar.google.com/calendar/r?cid=6719ba3eb93defaec343f73cdc8620f8eff83eac502deca7d10824fd00b0c8e1%40group.calendar.google.com" target="_blank" rel="noopener">내 구글 캘린더에 추가</a>'
-    +   '<a class="btn btn-primary" href="https://bujajido.com/" target="_blank" rel="noopener">부자지도닷컴에서 신청하기 <span class="ar" aria-hidden="true">→</span></a>'
-    + '</div>'
-    + '<p class="modal-note"><b>안내</b> — 일정은 훨훨강의 캘린더에서 실시간으로 올라옵니다. 일정을 누르면 장소·시간 등 상세 내용을 볼 수 있고, 정규강의·특강 신청과 결제는 부자지도닷컴에서 진행됩니다. 다음 달 일정은 캘린더 상단의 ‹ › 로 넘겨 보세요.</p>';
+  /* =========================================================
+     강의 일정 데이터 · LECTURE_EVENTS
+     ---------------------------------------------------------
+     이 배열 한 곳만 고치면 사이트의 강의 달력과 일정 목록에 함께 반영됩니다.
+     한 줄에 일정 하나:
+       { date:'2026-12-03', start:'12:00', title:'입대세', kind:'ipdaese' }
+     · date  : 'YYYY-MM-DD'
+     · start : 'HH:MM'  (종일 일정은 start 대신 allDay:true)
+     · title : 화면에 그대로 보이는 강의명
+     · kind  : 'ipdaese'(입대세) | 'jajumam'(자주맘) — 배지·점 색 구분
+     · place : (선택) 장소 등 짧은 메모 — 일정 카드에 함께 표시됩니다.
+     ========================================================= */
+  var LECTURE_KINDS = {
+    ipdaese:{name:'입대세'},
+    jajumam:{name:'자주맘'}
+  };
+  var LECTURE_EVENTS = [
+    { date:'2026-12-03', start:'12:00', title:'입대세', kind:'ipdaese' },
+    { date:'2026-12-06', start:'14:00', title:'자주맘(세무사포함 강의)', kind:'jajumam' },
+    { date:'2026-12-10', start:'12:00', title:'입대세', kind:'ipdaese' },
+    { date:'2026-12-17', start:'12:00', title:'입대세', kind:'ipdaese' },
+    { date:'2026-12-19', allDay:true, title:'자주맘(부의로드맵)', kind:'jajumam' },
+    { date:'2027-01-14', start:'12:00', title:'입대세', kind:'ipdaese' },
+    { date:'2027-01-21', start:'12:00', title:'입대세', kind:'ipdaese' },
+    { date:'2027-01-28', start:'12:00', title:'입대세', kind:'ipdaese' }
+  ];
+
+  var LEC_DOW = ['일','월','화','수','목','금','토'];
+  var lecRoot = null, lecState = null;
+
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function ymdOf(d){ return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function lecEsc(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function lecTime(ev){ return ev.allDay ? '종일' : (ev.start || ''); }
+  function lecKey(ev){ return ev.date + ' ' + (ev.allDay ? '00:00' : (ev.start || '23:59')); }
+  function lecSortFn(a, b){ var ka = lecKey(a), kb = lecKey(b); return ka < kb ? -1 : (ka > kb ? 1 : 0); }
+  function lecForMonth(y, m){
+    var pre = y + '-' + pad2(m + 1);
+    return LECTURE_EVENTS.filter(function(ev){ return ev.date.indexOf(pre) === 0; }).sort(lecSortFn);
+  }
+  function lecChip(ev){
+    if (ev.allDay) return ev.title;
+    var hm = (ev.start || '').split(':');
+    var h = parseInt(hm[0], 10);
+    var label = (hm[1] && hm[1] !== '00') ? h + ':' + hm[1] : h + '시';
+    return label + ' ' + ev.title.replace(/\(.*$/, '').trim();
+  }
+
+  function lecRender(){
+    if (!lecRoot || !lecState) return;
+    var y = lecState.y, m = lecState.m;
+    var firstDow = new Date(y, m, 1).getDay();
+    var daysIn = new Date(y, m + 1, 0).getDate();
+    var prevDays = new Date(y, m, 0).getDate();
+    var total = Math.ceil((firstDow + daysIn) / 7) * 7;
+    var todayKey = ymdOf(new Date());
+    var monthEvents = lecForMonth(y, m);
+    var byDate = {};
+    monthEvents.forEach(function(ev){ (byDate[ev.date] = byDate[ev.date] || []).push(ev); });
+
+    var cells = '';
+    for (var i = 0; i < total; i++){
+      var dObj, out = false;
+      if (i < firstDow){ dObj = new Date(y, m - 1, prevDays - firstDow + 1 + i); out = true; }
+      else if (i >= firstDow + daysIn){ dObj = new Date(y, m + 1, i - firstDow - daysIn + 1); out = true; }
+      else { dObj = new Date(y, m, i - firstDow + 1); }
+      var dow = dObj.getDay();
+      var key = ymdOf(dObj);
+      var evs = out ? [] : (byDate[key] || []);
+      var cls = 'lec-day'
+        + (out ? ' is-out' : '')
+        + (dow === 0 ? ' is-sun' : '')
+        + (dow === 6 ? ' is-sat' : '')
+        + (evs.length ? ' has-ev' : '')
+        + (!out && key === todayKey ? ' is-today' : '')
+        + (lecState.sel === key ? ' is-sel' : '');
+      var inner = '<span class="lec-dnum">' + dObj.getDate() + '</span>';
+      if (evs.length){
+        inner += '<span class="lec-chips">' + evs.map(function(ev){
+          return '<span class="lec-chip k-' + ev.kind + '">' + lecEsc(lecChip(ev)) + '</span>';
+        }).join('') + '</span>';
+        inner += '<span class="lec-dots">' + evs.slice(0, 3).map(function(ev){
+          return '<i class="k-' + ev.kind + '"></i>';
+        }).join('') + '</span>';
+        var label = (dObj.getMonth() + 1) + '월 ' + dObj.getDate() + '일 ' + LEC_DOW[dow] + '요일 — '
+          + evs.map(function(ev){ return lecTime(ev) + ' ' + ev.title; }).join(', ');
+        cells += '<button type="button" class="' + cls + '" data-lec-date="' + key + '" aria-pressed="'
+          + (lecState.sel === key) + '" aria-label="' + lecEsc(label) + '">' + inner + '</button>';
+      } else {
+        cells += '<div class="' + cls + '"' + (out ? ' aria-hidden="true"' : '') + '>' + inner + '</div>';
+      }
+    }
+
+    var listHTML = monthEvents.length ? monthEvents.map(function(ev){
+      var p = ev.date.split('-');
+      var dt = new Date(+p[0], +p[1] - 1, +p[2]);
+      var dow = dt.getDay();
+      var dowCls = dow === 0 ? 'is-sun' : (dow === 6 ? 'is-sat' : '');
+      return '<div class="lec-card' + (lecState.sel === ev.date ? ' is-sel' : '') + '" data-lec-card="' + ev.date + '">'
+        + '<span class="lec-when"><b>' + dt.getDate() + '</b><small class="' + dowCls + '">' + (+p[1]) + '월 ' + LEC_DOW[dow] + '</small></span>'
+        + '<span class="lec-main">'
+        +   '<span class="lec-name">' + lecEsc(ev.title) + '</span>'
+        +   '<span class="lec-meta"><span class="lec-time k-' + ev.kind + '">' + lecTime(ev) + '</span>'
+        +     (+p[1]) + '월 ' + dt.getDate() + '일 ' + LEC_DOW[dow] + '요일'
+        +     (ev.place ? '<span>' + lecEsc(ev.place) + '</span>' : '')
+        +   '</span>'
+        + '</span>'
+        + '</div>';
+    }).join('') : '<div class="lec-empty"><b>이 달에는 예정된 강의가 없습니다</b><p>◀ ▶ 로 다른 달의 일정을 확인해 보세요.</p></div>';
+
+    var kindsUsed = {};
+    LECTURE_EVENTS.forEach(function(ev){ kindsUsed[ev.kind] = true; });
+    var legend = Object.keys(LECTURE_KINDS).filter(function(k){ return kindsUsed[k]; }).map(function(k){
+      return '<span><i class="k-' + k + '"></i>' + LECTURE_KINDS[k].name + '</span>';
+    }).join('');
+
+    lecRoot.innerHTML = ''
+      + '<div class="lec">'
+      +   '<div class="lec-top">'
+      +     '<div class="lec-nav">'
+      +       '<button type="button" class="lec-arrow" data-lec="prev" aria-label="이전 달">◀</button>'
+      +       '<p class="lec-month" aria-live="polite">' + y + '년 <em>' + (m + 1) + '월</em></p>'
+      +       '<button type="button" class="lec-arrow" data-lec="next" aria-label="다음 달">▶</button>'
+      +     '</div>'
+      +     '<button type="button" class="lec-today" data-lec="today">오늘</button>'
+      +   '</div>'
+      +   '<div class="lec-cal">'
+      +     '<div class="lec-dow" aria-hidden="true">' + LEC_DOW.map(function(d, idx){
+              return '<span class="' + (idx === 0 ? 'is-sun' : (idx === 6 ? 'is-sat' : '')) + '">' + d + '</span>';
+            }).join('') + '</div>'
+      +     '<div class="lec-grid">' + cells + '</div>'
+      +   '</div>'
+      +   (legend ? '<div class="lec-legend">' + legend + '<span class="lec-tip">일정이 있는 날을 누르면 아래 목록에서 바로 확인됩니다.</span></div>' : '')
+      +   '<div class="lec-sec">'
+      +     '<div class="lec-sec-head"><h4>' + (m + 1) + '월 일정<small>Schedule</small></h4><span>' + monthEvents.length + '건</span></div>'
+      +     '<div class="lec-list">' + listHTML + '</div>'
+      +   '</div>'
+      +   '<div class="lec-actions">'
+      +     '<p>강의 신청과 결제는 부자지도닷컴에서 이어집니다.</p>'
+      +     '<a class="btn btn-primary" href="https://bujajido.com/" target="_blank" rel="noopener">부자지도닷컴에서 신청하기 <span class="ar" aria-hidden="true">→</span></a>'
+      +   '</div>'
+      + '</div>';
+  }
+
+  function lecGo(act){
+    if (!lecState) return;
+    if (act === 'prev' || act === 'next'){
+      var d = new Date(lecState.y, lecState.m + (act === 'next' ? 1 : -1), 1);
+      lecState.y = d.getFullYear(); lecState.m = d.getMonth(); lecState.sel = null;
+      lecRender();
+      var again = lecRoot.querySelector('[data-lec="' + act + '"]');
+      if (again) again.focus();
+      return;
+    }
+    var now = new Date();
+    lecState.y = now.getFullYear(); lecState.m = now.getMonth();
+    var key = ymdOf(now);
+    lecState.sel = lecForMonth(lecState.y, lecState.m).some(function(ev){ return ev.date === key; }) ? key : null;
+    lecRender();
+    var btn = lecRoot.querySelector('[data-lec="today"]');
+    if (btn) btn.focus();
+  }
+
+  function lecPick(key){
+    if (!lecState) return;
+    lecState.sel = (lecState.sel === key) ? null : key;
+    lecRender();
+    if (!lecState.sel) return;
+    var day = lecRoot.querySelector('[data-lec-date="' + key + '"]');
+    var card = lecRoot.querySelector('[data-lec-card="' + key + '"]');
+    if (day && day.focus) day.focus({preventScroll:true});
+    if (card){
+      card.classList.add('is-flash');
+      if (card.scrollIntoView) card.scrollIntoView({block:'center', behavior:'smooth'});
+    }
+  }
+
+  function lecInit(){
+    lecRoot = $('#lecRoot');
+    if (!lecRoot) return;
+    var todayKey = ymdOf(new Date());
+    var sorted = LECTURE_EVENTS.slice().sort(lecSortFn);
+    var upcoming = sorted.filter(function(ev){ return ev.date >= todayKey; });
+    var anchor = upcoming.length ? upcoming[0].date : (sorted.length ? sorted[sorted.length - 1].date : todayKey);
+    var p = anchor.split('-');
+    lecState = { y: parseInt(p[0], 10), m: parseInt(p[1], 10) - 1, sel: null };
+    lecRender();
+    lecRoot.addEventListener('click', function(e){
+      var el = e.target;
+      while (el && el !== lecRoot && !(el.getAttribute && (el.getAttribute('data-lec') || el.getAttribute('data-lec-date')))) el = el.parentElement;
+      if (!el || el === lecRoot) return;
+      var act = el.getAttribute('data-lec');
+      if (act){ e.preventDefault(); lecGo(act); return; }
+      var day = el.getAttribute('data-lec-date');
+      if (day){ e.preventDefault(); lecPick(day); }
+    });
+  }
+
+  var lectureHTML = '<div id="lecRoot"></div>';
 
   var tools = {
     budget:{title:'내 집 마련 예산 진단기', eyebrow:'Free tool 01 · Budget', html:budgetHTML, init:toolBudget},
     fund:{title:'자금조달계획서 자동 계산기', eyebrow:'Free tool 02 · Funding plan', html:fundHTML, init:toolFund},
     tax:{title:'취득세 간이 계산기', eyebrow:'Free tool 03 · Acquisition tax', html:taxHTML, init:toolTax},
-    lecture:{title:'훨훨 강의 캘린더', eyebrow:'Lecture calendar', sub:'오프라인 정규강의 · 기업·기관 특강 일정이 실시간으로 업데이트됩니다.', html:lectureHTML, init:function(){}}
+    lecture:{title:'훨훨 강의 캘린더', eyebrow:'Lecture calendar', wide:true,
+      sub:'오프라인 정규강의 · 기업·기관 특강 일정입니다. 신청과 결제는 부자지도닷컴에서 진행됩니다.',
+      html:lectureHTML, init:lecInit}
   };
 
   function openModal(key){
@@ -1564,6 +1876,7 @@ select.inp{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.
     lastFocus = document.activeElement;
     modalEyebrow.textContent = t.eyebrow;
     modalTitle.textContent = t.title;
+    if (modalPanel) modalPanel.classList.toggle('is-wide', !!t.wide);
     if (t.sub){ modalSub.textContent = t.sub; modalSub.hidden = false; }
     else { modalSub.textContent = ''; modalSub.hidden = true; }
     modalBody.innerHTML = t.html;
