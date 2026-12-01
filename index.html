@@ -237,61 +237,71 @@ body.is-locked .menu-btn span:nth-child(2){transform:translateX(-50%) translateY
 .hero-meta span{display:inline-flex;align-items:center;gap:8px}
 .hero-meta span+span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold-soft);display:block}
 
-.hero-visual{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:0;min-height:300px}
-.hero-halo{
-  position:absolute;width:min(500px,118%);aspect-ratio:1;border-radius:50%;
-  left:50%;top:50%;transform:translate(-50%,-54%);
-  background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.92) 0%,rgba(255,255,255,.52) 46%,rgba(255,255,255,0) 73%);
-  border:1.5px solid rgba(169,130,47,.20);
+/* 인물 + 『입지 센스』 — 웜 아이보리 스튜디오 프레임 안의 정물 */
+.hero-visual{position:relative;display:flex;justify-content:center;align-items:flex-end}
+.hero-frame{
+  position:relative;width:100%;max-width:530px;
+  display:flex;justify-content:center;align-items:flex-end;
+  padding:clamp(22px,2.6vw,36px) clamp(16px,2vw,26px) 0;
+  border-radius:clamp(26px,2.8vw,38px);
+  background:
+    radial-gradient(64% 56% at 32% 26%,rgba(255,255,255,.8) 0%,rgba(255,255,255,0) 72%),
+    radial-gradient(118% 82% at 24% 0%,#FFFDF8 0%,rgba(255,253,248,0) 56%),
+    radial-gradient(96% 70% at 94% 96%,rgba(201,169,97,.3) 0%,rgba(201,169,97,0) 72%),
+    linear-gradient(166deg,#FAF3E7 0%,#F4E8D4 46%,#EBDABB 100%);
+  border:1px solid rgba(169,130,47,.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.95),
+    inset 0 -46px 70px -56px rgba(120,92,44,.35),
+    0 34px 66px -46px rgba(74,56,28,.5),
+    0 84px 120px -84px rgba(74,56,28,.45);
+  overflow:hidden;
 }
-.hero-halo::before{
-  content:"";position:absolute;inset:12%;border-radius:50%;
-  border:1.5px dashed rgba(169,130,47,.24);
+.hero-frame::before{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:2px;pointer-events:none;z-index:1;
+  background:linear-gradient(90deg,rgba(169,130,47,0),rgba(169,130,47,.22) 22%,rgba(169,130,47,.22) 78%,rgba(169,130,47,0));
 }
+.hero-frame::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:4;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 0 46px rgba(255,253,248,.35);
+}
+/* 인물과 표지는 프레임 바닥에 나란히 선다 */
+.hero-pair{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:center;gap:clamp(4px,.9vw,14px);width:100%}
 
-/* 인물(작게) + 『입지 센스』 표지(크게) — 겹치지 않는 한 줄 배치 */
-.hero-pair{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:center;gap:clamp(18px,2.2vw,30px)}
-
-/* 인물 누끼(투명 PNG) + 실루엣만 따라가는 림라이트 */
-.portrait-stage{position:relative;z-index:2;flex:none;width:clamp(140px,12.4vw,186px)}
+/* 인물 누끼(투명 PNG) — 프레임 바닥에 붙여 페이드 없이 */
+.portrait-stage{position:relative;z-index:2;flex:0 1 auto;width:clamp(196px,19.6vw,240px)}
 .portrait-cut{
   display:block;width:100%;height:auto;
   filter:
-    drop-shadow(0 0 1px rgba(255,255,255,1))
-    drop-shadow(0 0 2.5px rgba(255,252,244,.95))
-    drop-shadow(0 0 9px rgba(198,162,84,.62))
-    drop-shadow(0 0 24px rgba(198,162,84,.26))
-    drop-shadow(0 22px 34px rgba(96,74,40,.18));
+    drop-shadow(0 0 6px rgba(198,162,84,.18))
+    drop-shadow(0 16px 28px rgba(96,74,40,.2));
   transition:transform .9s var(--ease),filter .9s var(--ease);
 }
 .portrait-stage:hover .portrait-cut{
-  transform:translateY(-8px);
+  transform:translateY(-6px);
   filter:
-    drop-shadow(0 0 1px rgba(255,255,255,1))
-    drop-shadow(0 0 3px rgba(255,252,244,1))
-    drop-shadow(0 0 11px rgba(198,162,84,.75))
-    drop-shadow(0 0 30px rgba(198,162,84,.32))
-    drop-shadow(0 28px 42px rgba(96,74,40,.22));
+    drop-shadow(0 0 8px rgba(198,162,84,.26))
+    drop-shadow(0 24px 36px rgba(96,74,40,.24));
 }
 
-/* 『입지 센스』 — 카드·텍스트 없이 표지만, 북 목업 그림자 */
-.book-stage{position:relative;z-index:3;flex:none;width:clamp(190px,16.2vw,238px)}
+/* 『입지 센스』 — 카드·텍스트 없이 표지만, 살짝 앞으로 나온 입체 그림자 */
+.book-stage{position:relative;z-index:3;flex:0 1 auto;width:clamp(158px,15.4vw,190px)}
 .book-stage::before{
-  content:"";position:absolute;left:-12%;right:-12%;bottom:-20px;height:30px;pointer-events:none;
-  background:radial-gradient(ellipse at 50% 32%,rgba(74,56,28,.34) 0%,rgba(74,56,28,.13) 44%,rgba(74,56,28,0) 74%);
-  filter:blur(4px);
+  content:"";position:absolute;left:-10%;right:-10%;bottom:-2px;height:20px;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 40%,rgba(74,56,28,.3) 0%,rgba(74,56,28,.1) 46%,rgba(74,56,28,0) 76%);
+  filter:blur(3px);
 }
 .book-mock{
   position:relative;display:block;width:100%;
-  border-radius:2px 8px 8px 2px;overflow:hidden;background:#fff;
+  border-radius:2px 7px 7px 2px;overflow:hidden;background:#fff;
   box-shadow:
-    0 1px 1px rgba(24,24,27,.22),
-    0 9px 16px -11px rgba(24,24,27,.55),
-    0 24px 38px -24px rgba(74,56,28,.55),
-    0 50px 70px -44px rgba(74,56,28,.48),
+    0 1px 1px rgba(24,24,27,.2),
+    0 8px 14px -10px rgba(24,24,27,.5),
+    0 22px 34px -22px rgba(74,56,28,.5),
+    0 44px 62px -40px rgba(74,56,28,.45),
     0 0 0 1px rgba(24,24,27,.06);
-  transform:perspective(1500px) rotateY(5deg);
-  transform-origin:50% 92%;
+  transform:perspective(1400px) rotateY(-4deg);
+  transform-origin:50% 96%;
   transition:transform .8s var(--ease),box-shadow .8s var(--ease);
 }
 .book-mock::after{
@@ -304,17 +314,18 @@ body.is-locked .menu-btn span:nth-child(2){transform:translateX(-50%) translateY
 }
 .book-mock img{display:block;width:100%;height:auto}
 .book-stage:hover .book-mock{
-  transform:perspective(1500px) rotateY(5deg) translateY(-7px);
+  transform:perspective(1400px) rotateY(-4deg) translateY(-6px);
   box-shadow:
-    0 1px 1px rgba(24,24,27,.22),
-    0 12px 20px -12px rgba(24,24,27,.5),
-    0 30px 46px -26px rgba(74,56,28,.55),
-    0 60px 80px -46px rgba(74,56,28,.45),
+    0 1px 1px rgba(24,24,27,.2),
+    0 10px 18px -12px rgba(24,24,27,.48),
+    0 28px 44px -24px rgba(74,56,28,.5),
+    0 54px 74px -42px rgba(74,56,28,.42),
     0 0 0 1px rgba(24,24,27,.06);
 }
 
 /* ===== Section shell ===== */
 .section{padding:clamp(64px,7.5vw,104px) 0}
+section[id]{scroll-margin-top:84px}
 .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:36px;margin-bottom:clamp(30px,3.6vw,48px);flex-wrap:wrap}
 .sec-head h2{
   font-weight:900;font-size:clamp(29px,3.4vw,44px);
@@ -397,36 +408,80 @@ body.is-locked .menu-btn span:nth-child(2){transform:translateX(-50%) translateY
 .num-desc{margin-top:4px;font-size:16px;font-weight:500;color:#5A6472;line-height:1.7}
 
 /* ===== About ===== */
-.about{background:var(--paper)}
-.about-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:clamp(34px,5vw,76px);align-items:start}
+.about{background:var(--cream)}
+.about-intro{max-width:1080px}
+.about-title{
+  font-weight:900;font-size:clamp(30px,3.7vw,46px);line-height:1.26;
+  letter-spacing:-.045em;color:var(--ink);margin-top:10px;
+}
+.about-title em{font-style:normal;color:var(--coral)}
+.about-cols{
+  display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,4.4vw,64px);
+  margin-top:clamp(26px,3.4vw,44px);align-items:start;
+}
+.about-quote{
+  padding-left:clamp(16px,1.6vw,22px);border-left:4px solid var(--coral);
+  font-size:clamp(17.5px,1.55vw,21px);font-weight:900;line-height:1.75;
+  letter-spacing:-.03em;color:var(--ink);
+}
 .about-letter{font-size:17px;font-weight:500;line-height:2;color:#3B4657}
-.about-letter p+p{margin-top:18px}
-.about-letter .lead{
-  font-size:clamp(20px,2.1vw,25px);font-weight:900;line-height:1.7;
-  color:var(--ink);margin-bottom:24px;letter-spacing:-.035em;
-  padding-left:18px;border-left:4px solid var(--coral);
-}
-.about-letter strong{color:var(--ink);font-weight:900;background-image:linear-gradient(transparent 66%,rgba(201,169,97,.45) 66%);}
-.about-sign{margin-top:32px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.about-sign .sig{font-family:var(--serif);font-size:24px;font-weight:700;letter-spacing:.01em;color:var(--ink)}
+.about-letter p+p{margin-top:16px}
+.about-letter strong{color:var(--ink);font-weight:900;background-image:linear-gradient(transparent 66%,rgba(201,169,97,.45) 66%)}
+.about-sign{margin-top:28px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.about-sign .sig{font-family:var(--serif);font-size:23px;font-weight:700;letter-spacing:.01em;color:var(--ink)}
 .about-sign .sig-sub{font-size:12.5px;letter-spacing:.12em;color:#6B7280;font-weight:900;text-transform:uppercase}
-.about-sign-line{width:1px;height:34px;background:var(--line-2)}
+.about-sign-line{width:1px;height:32px;background:var(--line-2)}
 
-.timeline{border-top:2px solid var(--ink)}
-.tl-item{
-  display:grid;grid-template-columns:64px 1fr;gap:18px;
-  padding:18px 0;border-bottom:1px solid var(--line);
-  position:relative;transition:background .4s var(--ease);
+/* ===== STEP 1 · 본진까지의 사다리 ===== */
+.ladder{
+  margin-top:clamp(34px,4.2vw,58px);
+  background:var(--bone);
+  border:1px solid rgba(24,24,27,.08);
+  border-radius:clamp(20px,2.2vw,28px);
+  padding:clamp(22px,2.8vw,38px) clamp(18px,2.6vw,34px) clamp(20px,2.4vw,30px);
+  box-shadow:0 32px 64px -56px rgba(24,24,27,.45);
 }
-.tl-item:hover{background:#FDF8EE}
-.tl-tag{
-  font-size:12px;letter-spacing:.12em;color:#6B7280;padding-top:5px;
-  font-weight:900;
+.ladder-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px 28px;flex-wrap:wrap}
+.ladder-eyebrow{font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;font-weight:900;color:var(--gold)}
+.ladder-title{margin-top:7px;font-size:clamp(21px,2.3vw,29px);font-weight:900;letter-spacing:-.04em;line-height:1.3;color:var(--ink)}
+.ladder-title em{font-style:normal;color:var(--coral)}
+.ladder-arrows{display:flex;flex-direction:column;gap:7px;align-items:flex-end;padding-top:2px}
+.ladder-arrows p{display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:800;letter-spacing:-.015em;white-space:nowrap}
+.arr-run{color:#8C8679}
+.arr-plan{color:var(--coral)}
+.arr-line{position:relative;display:block;width:clamp(44px,6.5vw,84px);height:1px;background:currentColor;opacity:.6}
+.arr-line::after{content:"";position:absolute;top:-3px;width:6px;height:6px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor}
+.arr-line.is-right::after{right:0;transform:rotate(45deg)}
+.arr-line.is-left::after{left:0;transform:rotate(-135deg)}
+
+.ladder-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(6px,.9vw,10px);align-items:end;margin-top:clamp(24px,3vw,38px)}
+.step{display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
+.step-when{font-size:12.5px;font-weight:900;letter-spacing:-.01em;color:#8C8679;margin-bottom:7px;padding-left:3px}
+.step-4 .step-when{color:var(--coral)}
+.step-card{
+  position:relative;display:flex;flex-direction:column;
+  border-radius:14px;
+  padding:clamp(13px,1.35vw,18px) clamp(12px,1.3vw,16px) clamp(11px,1.2vw,15px);
+  background:var(--step-bg,#F5F2EA);
 }
-.tl-body b{display:block;font-size:17px;font-weight:800;letter-spacing:-.025em;margin-bottom:2px;color:var(--ink);line-height:1.5}
-.tl-body span{font-size:15px;color:#64748b;line-height:1.65;display:block;font-weight:500}
-.tl-item.is-now .tl-tag{color:var(--coral)}
-.tl-item.is-now::before{content:"";position:absolute;left:-16px;top:26px;width:7px;height:7px;border-radius:50%;background:var(--coral)}
+.step-card h4{font-size:clamp(15px,1.4vw,18px);font-weight:900;letter-spacing:-.035em;line-height:1.35;color:var(--step-title,var(--ink))}
+.step-card p{margin-top:7px;font-size:13px;line-height:1.6;font-weight:600;letter-spacing:-.01em;color:var(--step-body,#5A6472)}
+.step-card .step-note{margin-top:auto;padding-top:12px;font-size:12px;font-weight:900;color:var(--step-note,#B08A4E)}
+.step-1 .step-card{min-height:150px;--step-bg:#F5F2EA;--step-note:#B08A4E}
+.step-2 .step-card{min-height:238px;--step-bg:#F2E7D2;--step-note:#B08A4E}
+.step-3 .step-card{min-height:306px;--step-bg:#EDE0C7;--step-note:#B08A4E}
+.step-4 .step-card{
+  min-height:342px;--step-bg:#75727B;--step-title:#FFFDF8;
+  --step-body:rgba(255,253,248,.86);--step-note:#E3C88C;
+  box-shadow:0 22px 40px -28px rgba(58,55,64,.65);
+}
+.step-pill{
+  position:absolute;right:12px;top:-11px;padding:5px 12px;border-radius:999px;
+  background:var(--coral);color:#fff;font-size:11.5px;font-weight:900;letter-spacing:.02em;
+  box-shadow:0 10px 18px -12px rgba(192,86,60,.9);
+}
+.ladder-foot{margin-top:clamp(16px,2.2vw,24px);font-size:clamp(13.5px,1.15vw,15.5px);font-weight:700;line-height:1.8;color:#5A6472;letter-spacing:-.02em}
+.ladder-foot b{color:var(--coral);font-weight:900}
 
 /* ===== Free tools ===== */
 .programs{background:var(--cream);border-top:1px solid var(--line)}
@@ -608,20 +663,31 @@ select.inp{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.
   .brand-name{font-size:21px}
   .hero{padding:96px 0 34px}
   .hero-grid{grid-template-columns:1fr;gap:40px}
-  .hero-visual{order:2;min-height:auto}
+  .hero-visual{order:2}
   .hero-copy{order:1;max-width:none}
   .hero h1{font-size:clamp(32px,8vw,46px)}
   .hero-lede{font-size:16.5px;line-height:1.8}
   .hero-meta{font-size:14px}
-  .portrait-stage{width:clamp(150px,17vw,184px)}
-  .book-stage{width:clamp(200px,23vw,232px)}
-  .hero-pair{gap:clamp(16px,2.6vw,26px)}
+  .hero-frame{max-width:540px;margin-inline:auto}
+  .portrait-stage{width:clamp(180px,33vw,240px)}
+  .book-stage{width:clamp(146px,26vw,196px)}
+  .hero-pair{gap:clamp(6px,1.4vw,12px)}
   .numbers-grid{grid-template-columns:1fr}
   .num-item{border-left:0;border-top:1px solid var(--line-2);padding:28px 0}
   .num-item:first-child{border-top:0;padding-top:32px}
   .num-item:last-child{padding-bottom:32px}
   .num-val{font-size:clamp(44px,11vw,62px)}
-  .about-grid{grid-template-columns:1fr;gap:40px}
+  .about-cols{grid-template-columns:1fr;gap:26px}
+  .about-title{font-size:clamp(27px,6vw,36px)}
+  .ladder-steps{grid-template-columns:1fr;gap:12px;align-items:stretch;margin-top:22px}
+  .step{display:grid;grid-template-columns:74px 1fr;gap:12px;align-items:stretch}
+  .step-when{margin:0;padding:16px 0 0;text-align:left}
+  .step-1 .step-card,.step-2 .step-card,.step-3 .step-card,.step-4 .step-card{min-height:0}
+  .step-card{padding:16px 18px}
+  .step-card h4{font-size:17px}
+  .step-card p{font-size:13.5px}
+  .step-4 .step-card{box-shadow:none}
+  .step-pill{right:14px;top:-9px}
   .tool-grid{grid-template-columns:1fr}
   .ch-grid{grid-template-columns:1fr}
   .sec-head{gap:18px}
@@ -644,16 +710,27 @@ select.inp{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.
   .hero-actions .btn{width:100%}
   .hero{padding:92px 0 44px}
   .field-2{grid-template-columns:1fr 1fr}
-  .hero-pair{gap:14px}
-  .portrait-stage{width:min(33vw,136px)}
-  .book-stage{width:min(46vw,186px)}
+  .hero-pair{gap:6px}
+  .hero-frame{
+    width:calc(100% + 2 * var(--pad));margin-inline:calc(-1 * var(--pad));
+    max-width:none;border-radius:26px;padding:20px 14px 0;
+  }
+  .portrait-stage{width:min(51vw,232px)}
+  .book-stage{width:min(39vw,172px)}
   .about-letter{font-size:16.5px}
-  .about-letter .lead{font-size:20px}
-  .tl-item{grid-template-columns:54px 1fr;gap:12px}
+  .about-quote{font-size:17.5px}
+  .ladder-arrows{align-items:flex-start;gap:5px}
+  .step{grid-template-columns:64px 1fr;gap:10px}
+  .ladder-eyebrow{letter-spacing:.2em;font-size:11px}
   .modal-sub{font-size:14px}
   .cal-frame iframe{height:420px}
   .cal-actions{gap:10px}
   .cal-actions .btn{width:100%;font-size:15.5px}
+}
+@media (max-width:420px){
+  .about-sign{gap:10px}
+  .about-sign-line{display:none}
+  .ladder-foot{font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001ms !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
@@ -713,7 +790,6 @@ select.inp{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.
         <p class="hero-lede">언제 살지보다 무엇을, 어떻게 살지가 결과를 가릅니다.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#doors">시작하기 <span class="ar">→</span></a>
-          <a class="btn btn-outline" href="#programs">무료 도구로 진단하기</a>
         </div>
         <div class="hero-meta">
           <span>『입지&nbsp;센스』 저자</span>
@@ -722,19 +798,20 @@ select.inp{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.
       </div>
 
       <div class="hero-visual">
-        <div class="hero-halo" aria-hidden="true"></div>
-        <div class="hero-pair">
-          <div class="portrait-stage">
-            <picture>
-              <source srcset="assets/portrait-cutout.webp?v=2" type="image/webp">
-              <img class="portrait-cut" src="assets/portrait-cutout.png?v=2" width="880" height="1320"
-                   fetchpriority="high" decoding="async" alt="훨훨(박성혜) 프로필 사진">
-            </picture>
-          </div>
-          <div class="book-stage">
-            <span class="book-mock">
-              <img src="assets/book-cover.jpg" width="460" height="681" fetchpriority="high" decoding="async" alt="『입지 센스』 표지">
-            </span>
+        <div class="hero-frame">
+          <div class="hero-pair">
+            <div class="portrait-stage">
+              <picture>
+                <source srcset="assets/portrait-cutout.webp?v=3" type="image/webp">
+                <img class="portrait-cut" src="assets/portrait-cutout.png?v=3" width="880" height="1320"
+                     fetchpriority="high" decoding="async" alt="훨훨(박성혜) 프로필 사진">
+              </picture>
+            </div>
+            <div class="book-stage">
+              <span class="book-mock">
+                <img src="assets/book-cover.jpg" width="460" height="681" fetchpriority="high" decoding="async" alt="『입지 센스』 표지">
+              </span>
+            </div>
           </div>
         </div>
       </div>
@@ -831,56 +908,75 @@ select.inp{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.
   <!-- ================= ABOUT ================= -->
   <section class="section about" id="about">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <div>
-          <p class="eyebrow">About</p>
-          <h2>흔들리지 않는 <em>뿌리자산시스템</em>,<br>부동산은 결국 설계입니다</h2>
+      <div class="about-intro reveal">
+        <p class="eyebrow">About</p>
+        <h2 class="about-title">흔들리지 않는 <em>본진</em>,<br>부동산은 결국 설계입니다</h2>
+
+        <div class="about-cols">
+          <blockquote class="about-quote">“부동산은 결국 설계 싸움입니다. 언제 살지보다 무엇을, 어떻게 살지가 결과를 가릅니다.”</blockquote>
+
+          <div class="about-letter">
+            <p>내가 가진 자본으로 가장 좋은 집을 마련하고, 시세가 오르면 상승분과 대출로 상급지에 갈아탑니다. 그렇게 닿는 곳이 <strong>흔들리지 않는 본진</strong>입니다. 본진에 닿으면 그다음은 다시 복제이거나 현금흐름입니다.</p>
+            <p>오프라인 강의에서는 이 원리를, 1:1 멘토링에서는 각자의 자본과 소득에 맞춰 ‘나’를 중심으로 다시 그린 순서를 함께 짚습니다.</p>
+            <div class="about-sign">
+              <span class="sig serif">훨훨 · 박성혜</span>
+              <span class="about-sign-line"></span>
+              <span class="sig-sub">(주)플랩자산연구소 대표</span>
+            </div>
+          </div>
         </div>
-        <p class="sec-note">감이나 유행이 아니라, 입지와 자금·순서를 맞추는 설계. 그 원리를 뿌리자산시스템으로 정리합니다.</p>
       </div>
 
-      <div class="about-grid">
-        <div class="about-letter reveal">
-          <p class="lead">“부동산은 결국 <strong>설계 싸움</strong>입니다. 언제 살지보다 <strong>무엇을, 어떻게 살지</strong>가 결과를 가릅니다.”</p>
-          <p><strong>뿌리자산시스템</strong>은 세 가지를 하나의 뿌리로 묶습니다. <strong>하나</strong>, 내가 가진 자본으로 가장 좋은 집을 마련합니다. <strong>둘</strong>, 시세가 상승하면 상승분과 대출로 상급지에 갈아탑니다. <strong>셋</strong>, 더 튼튼한 뿌리자산(본진)으로 옮겨 갑니다. 그다음은 다시 복제이거나 현금흐름입니다.</p>
-          <p>그래서 대출이 많은 게 리스크가 아닙니다. <strong>B급·C급을 사는 것이 위험</strong>합니다. 상승장엔 덜 오르고, 하락장엔 먼저 더 빠지고, 팔고 싶을 때 팔리지 않습니다. 감당 가능한 대출로 A급 입지를 사는 편이, 대출 없이 애매한 집을 사는 것보다 덜 위험합니다.</p>
-          <p>설계는 <strong>끝에서 시작</strong>합니다. 도착지(본진)를 먼저 정하면 오늘 살 집이 보입니다. 첫 집 → 3~5년 1차 갈아타기 → 6~8년 복제 → 10년 후 도착지. 설계는 도착지에서 거꾸로, 순서를 바꾸지 않고 그립니다.</p>
-          <p>오프라인 강의에서는 이 원리를, 1:1 멘토링에서는 각자의 자본과 소득에 맞춰 ‘나’를 중심으로 다시 그린 순서를 함께 짚습니다.</p>
-          <div class="about-sign">
-            <span class="sig serif">훨훨 · 박성혜</span>
-            <span class="about-sign-line"></span>
-            <span class="sig-sub">(주)플랩자산연구소 대표</span>
+      <!-- STEP 1 · 본진까지의 사다리 -->
+      <div class="ladder reveal">
+        <div class="ladder-head">
+          <div>
+            <p class="ladder-eyebrow">Step 1 · 본진까지의 사다리</p>
+            <h3 class="ladder-title">설계는 <em>끝에서</em> 시작합니다</h3>
+          </div>
+          <div class="ladder-arrows" aria-hidden="true">
+            <p class="arr-run">실행은 왼쪽에서 <span class="arr-line is-right"></span></p>
+            <p class="arr-plan"><span class="arr-line is-left"></span> 설계는 도착지에서 거꾸로</p>
           </div>
         </div>
 
-        <div class="reveal">
-          <ul class="timeline">
-            <li class="tl-item">
-              <span class="tl-tag">공직</span>
-              <div class="tl-body"><b>주거복지 공무원 10년</b><span>주거 지원 행정의 현장에서 사람과 집 사이를 오래 봤습니다.</span></div>
-            </li>
-            <li class="tl-item">
-              <span class="tl-tag">전환</span>
-              <div class="tl-body"><b>서른여덟, 부동산 공부를 시작</b><span>그때부터 임장과 분석으로 하나씩 확인했습니다.</span></div>
-            </li>
-            <li class="tl-item">
-              <span class="tl-tag">집필</span>
-              <div class="tl-body"><b>『입지&nbsp;센스』 · 『부동산 투자 무작정 따라하기』 (길벗) 공저</b><span>입지를 읽는 순서와 도구를 책으로 정리했습니다.</span></div>
-            </li>
-            <li class="tl-item">
-              <span class="tl-tag">채널</span>
-              <div class="tl-body"><b>유튜브 〈훨훨의 입지센스〉 · 카페 ‘부자지도’</b><span>임장 영상과 입지 분석, 수강생 기록이 쌓이는 공간을 운영합니다.</span></div>
-            </li>
-            <li class="tl-item">
-              <span class="tl-tag">법인</span>
-              <div class="tl-body"><b>(주)플랩자산연구소 대표</b><span>강의·자문·콘텐츠를 하나의 연구소로 묶어 운영하고 있습니다.</span></div>
-            </li>
-            <li class="tl-item is-now">
-              <span class="tl-tag">현재</span>
-              <div class="tl-body"><b>오프라인 강의 · 1:1 멘토링 · 임장챌린지</b><span>2027 임장챌린지(6월까지 전면 무료)를 준비하고 있습니다.</span></div>
-            </li>
-          </ul>
-        </div>
+        <ol class="ladder-steps">
+          <li class="step step-1">
+            <p class="step-when">지금</p>
+            <div class="step-card">
+              <h4>첫 집</h4>
+              <p>내 자본으로 살 수 있는 가장 좋은 집</p>
+              <p class="step-note">자본 설계가 관건</p>
+            </div>
+          </li>
+          <li class="step step-2">
+            <p class="step-when">3~5년</p>
+            <div class="step-card">
+              <h4>1차 갈아타기</h4>
+              <p>상승분 + 지분 + 대출로 한 단계 위로</p>
+              <p class="step-note">40~50% 이상 높은 가치로</p>
+            </div>
+          </li>
+          <li class="step step-3">
+            <p class="step-when">6~8년</p>
+            <div class="step-card">
+              <h4>2차 갈아타기 · 복제</h4>
+              <p>하락기를 기회로 상급지에 올라탑니다</p>
+              <p class="step-note">복제도 이 단계에서</p>
+            </div>
+          </li>
+          <li class="step step-4">
+            <p class="step-when">10년 후 · 도착지</p>
+            <div class="step-card">
+              <span class="step-pill">본진</span>
+              <h4>흔들리지 않는 본진</h4>
+              <p>내가 최종적으로 살고 싶은 집,<br>하락기에도 밀리지 않는 집</p>
+              <p class="step-note">KB 선도아파트 50</p>
+            </div>
+          </li>
+        </ol>
+
+        <p class="ladder-foot">갈아탈 때마다 <b>40~50% 이상</b> 높은 가치로, 6억이 9억이 되듯이. <b>2~3번</b>이면 본진에 닿습니다. 도착지를 먼저 정하면 오늘 살 집이 보입니다.</p>
       </div>
     </div>
   </section>
