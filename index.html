@@ -730,6 +730,8 @@ select.inp{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.
 .lec-when small.is-sun{color:#C0563C}
 .lec-when small.is-sat{color:#3E5F86}
 .lec-main{display:grid;gap:6px;min-width:0}
+.lec-ev{display:grid;gap:5px;min-width:0}
+.lec-ev + .lec-ev{padding-top:8px;margin-top:2px;border-top:1px dashed rgba(24,24,27,.13)}
 .lec-name{font-size:16.5px;font-weight:900;letter-spacing:-.03em;line-height:1.45;color:var(--ink);word-break:keep-all}
 .lec-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;font-weight:700;color:#6B7280}
 .lec-time{display:inline-flex;align-items:center;font-size:12px;font-weight:900;letter-spacing:-.01em;padding:3px 9px;border-radius:999px}
@@ -1791,20 +1793,24 @@ select.inp{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.
       }
     }
 
-    var listHTML = monthEvents.length ? monthEvents.map(function(ev){
-      var p = ev.date.split('-');
+    /* 같은 날 일정이 여러 건이면 카드 하나에 모아 시간 순으로 보여 줍니다. */
+    var listHTML = monthEvents.length ? Object.keys(byDate).map(function(key){
+      var evs = byDate[key];
+      var p = key.split('-');
       var dt = new Date(+p[0], +p[1] - 1, +p[2]);
       var dow = dt.getDay();
       var dowCls = dow === 0 ? 'is-sun' : (dow === 6 ? 'is-sat' : '');
-      return '<div class="lec-card' + (lecState.sel === ev.date ? ' is-sel' : '') + '" data-lec-card="' + ev.date + '">'
+      var evHTML = evs.map(function(ev){
+        return '<span class="lec-ev">'
+          +   '<span class="lec-name">' + lecEsc(ev.title) + '</span>'
+          +   '<span class="lec-meta"><span class="lec-time k-' + ev.kind + '">' + lecTime(ev) + '</span>'
+          +     (ev.place ? '<span>' + lecEsc(ev.place) + '</span>' : '')
+          +   '</span>'
+          + '</span>';
+      }).join('');
+      return '<div class="lec-card' + (lecState.sel === key ? ' is-sel' : '') + '" data-lec-card="' + key + '">'
         + '<span class="lec-when"><b>' + dt.getDate() + '</b><small class="' + dowCls + '">' + LEC_DOW[dow] + '</small></span>'
-        + '<span class="lec-main">'
-        +   '<span class="lec-name">' + lecEsc(ev.title) + '</span>'
-        +   '<span class="lec-meta"><span class="lec-time k-' + ev.kind + '">' + lecTime(ev) + '</span>'
-        +     (+p[1]) + '월 ' + dt.getDate() + '일 ' + LEC_DOW[dow] + '요일'
-        +     (ev.place ? '<span>' + lecEsc(ev.place) + '</span>' : '')
-        +   '</span>'
-        + '</span>'
+        + '<span class="lec-main">' + evHTML + '</span>'
         + '</div>';
     }).join('') : '<div class="lec-empty"><b>이 달에는 예정된 강의가 없습니다</b><p>위의 화살표로 다른 달의 일정을 확인해 보세요.</p></div>';
 
