@@ -194,7 +194,7 @@ body.is-locked .menu-btn span:nth-child(2){transform:translateX(-50%) translateY
 /* ===== Hero ===== */
 .hero{
   position:relative;
-  padding:92px 0 26px;
+  padding:104px 0 48px;
   background:
     radial-gradient(58% 62% at 86% 2%,rgba(201,169,97,.26) 0%,rgba(201,169,97,0) 62%),
     radial-gradient(54% 54% at 2% 96%,rgba(192,86,60,.11) 0%,rgba(192,86,60,0) 64%),
@@ -239,9 +239,9 @@ body.is-locked .menu-btn span:nth-child(2){transform:translateX(-50%) translateY
 
 .hero-visual{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:0;min-height:300px}
 .hero-halo{
-  position:absolute;width:min(560px,112%);aspect-ratio:1;border-radius:50%;
-  right:-58px;top:-16%;
-  background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.9) 0%,rgba(255,255,255,.5) 46%,rgba(255,255,255,0) 72%);
+  position:absolute;width:min(500px,118%);aspect-ratio:1;border-radius:50%;
+  left:50%;top:50%;transform:translate(-50%,-54%);
+  background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.92) 0%,rgba(255,255,255,.52) 46%,rgba(255,255,255,0) 73%);
   border:1.5px solid rgba(169,130,47,.20);
 }
 .hero-halo::before{
@@ -249,8 +249,11 @@ body.is-locked .menu-btn span:nth-child(2){transform:translateX(-50%) translateY
   border:1.5px dashed rgba(169,130,47,.24);
 }
 
+/* 인물(작게) + 『입지 센스』 표지(크게) — 겹치지 않는 한 줄 배치 */
+.hero-pair{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:center;gap:clamp(18px,2.2vw,30px)}
+
 /* 인물 누끼(투명 PNG) + 실루엣만 따라가는 림라이트 */
-.portrait-stage{position:relative;z-index:2;width:clamp(272px,24.5vw,368px)}
+.portrait-stage{position:relative;z-index:2;flex:none;width:clamp(140px,12.4vw,186px)}
 .portrait-cut{
   display:block;width:100%;height:auto;
   filter:
@@ -271,23 +274,44 @@ body.is-locked .menu-btn span:nth-child(2){transform:translateX(-50%) translateY
     drop-shadow(0 28px 42px rgba(96,74,40,.22));
 }
 
-/* 『입지 센스』 — 인물과 겹치지 않는 독립 북 카드 */
-.book-plate{
-  position:relative;z-index:3;margin-top:clamp(30px,3.2vw,44px);
-  display:flex;align-items:center;gap:14px;
-  padding:13px 24px 13px 13px;border-radius:20px;
-  background:linear-gradient(152deg,#ffffff 0%,#FEFBF4 55%,#FBF4E6 100%);
-  border:1px solid rgba(169,130,47,.42);
-  box-shadow:0 30px 50px -26px rgba(24,24,27,.46),0 2px 6px -4px rgba(24,24,27,.18),0 1px 0 rgba(255,255,255,.95) inset;
-  transition:transform .5s var(--ease),box-shadow .5s var(--ease),border-color .5s;
+/* 『입지 센스』 — 카드·텍스트 없이 표지만, 북 목업 그림자 */
+.book-stage{position:relative;z-index:3;flex:none;width:clamp(190px,16.2vw,238px)}
+.book-stage::before{
+  content:"";position:absolute;left:-12%;right:-12%;bottom:-20px;height:30px;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 32%,rgba(74,56,28,.34) 0%,rgba(74,56,28,.13) 44%,rgba(74,56,28,0) 74%);
+  filter:blur(4px);
 }
-.book-plate:hover{transform:translateY(-4px);border-color:rgba(169,130,47,.58);box-shadow:0 34px 54px -28px rgba(24,24,27,.46),0 1px 0 rgba(255,255,255,.95) inset}
-.book-plate-cover{display:block;width:62px;flex:none;border-radius:6px;overflow:hidden;box-shadow:0 14px 24px -12px rgba(24,24,27,.9)}
-.book-plate-cover img{display:block;width:100%;height:auto}
-.book-plate-text{display:flex;flex-direction:column;gap:2px;text-align:left}
-.book-plate-kicker{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:900}
-.book-plate-text b{font-size:17.5px;font-weight:900;letter-spacing:-.03em;color:var(--ink);white-space:nowrap;line-height:1.25}
-.book-plate-sub{font-size:13px;font-weight:800;color:#7C7466;letter-spacing:-.01em;white-space:nowrap}
+.book-mock{
+  position:relative;display:block;width:100%;
+  border-radius:2px 8px 8px 2px;overflow:hidden;background:#fff;
+  box-shadow:
+    0 1px 1px rgba(24,24,27,.22),
+    0 9px 16px -11px rgba(24,24,27,.55),
+    0 24px 38px -24px rgba(74,56,28,.55),
+    0 50px 70px -44px rgba(74,56,28,.48),
+    0 0 0 1px rgba(24,24,27,.06);
+  transform:perspective(1500px) rotateY(5deg);
+  transform-origin:50% 92%;
+  transition:transform .8s var(--ease),box-shadow .8s var(--ease);
+}
+.book-mock::after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:
+    linear-gradient(90deg,rgba(22,17,10,.42) 0%,rgba(22,17,10,.14) 2.2%,rgba(255,255,255,.36) 4.4%,rgba(255,255,255,0) 9.5%),
+    linear-gradient(270deg,rgba(22,17,10,.22) 0%,rgba(22,17,10,0) 3.4%),
+    linear-gradient(0deg,rgba(22,17,10,.16) 0%,rgba(22,17,10,0) 7%),
+    linear-gradient(180deg,rgba(255,255,255,.20) 0%,rgba(255,255,255,0) 11%);
+}
+.book-mock img{display:block;width:100%;height:auto}
+.book-stage:hover .book-mock{
+  transform:perspective(1500px) rotateY(5deg) translateY(-7px);
+  box-shadow:
+    0 1px 1px rgba(24,24,27,.22),
+    0 12px 20px -12px rgba(24,24,27,.5),
+    0 30px 46px -26px rgba(74,56,28,.55),
+    0 60px 80px -46px rgba(74,56,28,.45),
+    0 0 0 1px rgba(24,24,27,.06);
+}
 
 /* ===== Section shell ===== */
 .section{padding:clamp(64px,7.5vw,104px) 0}
@@ -582,17 +606,16 @@ select.inp{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.
   .menu-btn{display:block}
   .nav{padding:14px var(--pad)}
   .brand-name{font-size:21px}
-  .hero{padding:96px 0 24px}
-  .hero-grid{grid-template-columns:1fr;gap:44px}
+  .hero{padding:96px 0 34px}
+  .hero-grid{grid-template-columns:1fr;gap:40px}
   .hero-visual{order:2;min-height:auto}
   .hero-copy{order:1;max-width:none}
   .hero h1{font-size:clamp(32px,8vw,46px)}
   .hero-lede{font-size:16.5px;line-height:1.8}
   .hero-meta{font-size:14px}
-  .portrait-stage{width:min(70vw,330px)}
-  .book-plate{margin-top:30px;padding:10px 18px 10px 10px;gap:12px}
-  .book-plate-cover{width:52px}
-  .book-plate-text b{font-size:15.5px}
+  .portrait-stage{width:clamp(150px,17vw,184px)}
+  .book-stage{width:clamp(200px,23vw,232px)}
+  .hero-pair{gap:clamp(16px,2.6vw,26px)}
   .numbers-grid{grid-template-columns:1fr}
   .num-item{border-left:0;border-top:1px solid var(--line-2);padding:28px 0}
   .num-item:first-child{border-top:0;padding-top:32px}
@@ -619,12 +642,11 @@ select.inp{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.
   .door-sub,.door-desc{min-height:0}
   .tool-list{min-height:0}
   .hero-actions .btn{width:100%}
+  .hero{padding:92px 0 44px}
   .field-2{grid-template-columns:1fr 1fr}
-  .portrait-stage{width:min(72vw,300px)}
-  .book-plate{margin-top:26px;padding:9px 16px 9px 9px;gap:11px;border-radius:16px}
-  .book-plate-cover{width:46px}
-  .book-plate-text b{font-size:14.5px}
-  .book-plate-sub{font-size:11.5px}
+  .hero-pair{gap:14px}
+  .portrait-stage{width:min(33vw,136px)}
+  .book-stage{width:min(46vw,186px)}
   .about-letter{font-size:16.5px}
   .about-letter .lead{font-size:20px}
   .tl-item{grid-template-columns:54px 1fr;gap:12px}
@@ -701,20 +723,19 @@ select.inp{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.
 
       <div class="hero-visual">
         <div class="hero-halo" aria-hidden="true"></div>
-        <div class="portrait-stage">
-          <picture>
-            <source srcset="assets/portrait-cutout.webp?v=2" type="image/webp">
-            <img class="portrait-cut" src="assets/portrait-cutout.png?v=2" width="880" height="1320"
-                 fetchpriority="high" decoding="async" alt="훨훨(박성혜) 프로필 사진">
-          </picture>
-        </div>
-        <div class="book-plate">
-          <span class="book-plate-cover"><img src="assets/book-cover.jpg" width="460" height="681" loading="lazy" decoding="async" alt="『입지 센스』 표지"></span>
-          <span class="book-plate-text">
-            <span class="book-plate-kicker">저서</span>
-            <b>『입지&nbsp;센스』</b>
-            <span class="book-plate-sub">저자 · 박성혜</span>
-          </span>
+        <div class="hero-pair">
+          <div class="portrait-stage">
+            <picture>
+              <source srcset="assets/portrait-cutout.webp?v=2" type="image/webp">
+              <img class="portrait-cut" src="assets/portrait-cutout.png?v=2" width="880" height="1320"
+                   fetchpriority="high" decoding="async" alt="훨훨(박성혜) 프로필 사진">
+            </picture>
+          </div>
+          <div class="book-stage">
+            <span class="book-mock">
+              <img src="assets/book-cover.jpg" width="460" height="681" fetchpriority="high" decoding="async" alt="『입지 센스』 표지">
+            </span>
+          </div>
         </div>
       </div>
     </div>
