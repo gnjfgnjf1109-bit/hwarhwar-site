@@ -404,16 +404,6 @@ body.is-locked .menu-btn span:nth-child(2){transform:translateX(-50%) translateY
 .tl-item.is-now .tl-tag{color:var(--coral)}
 .tl-item.is-now::before{content:"";position:absolute;left:-16px;top:26px;width:7px;height:7px;border-radius:50%;background:var(--coral)}
 
-.books{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
-.book-card{
-  background:var(--cream);border:1.5px solid var(--line);border-radius:14px;padding:20px 20px 22px;
-  display:flex;flex-direction:column;gap:5px;transition:transform .45s var(--ease),box-shadow .45s var(--ease);
-}
-.book-card:hover{transform:translateY(-3px);box-shadow:0 20px 34px -26px rgba(24,24,27,.6)}
-.book-card .bk-tag{font-size:11.5px;letter-spacing:.16em;color:var(--coral);font-weight:900}
-.book-card .bk-title{font-size:19px;font-weight:900;line-height:1.45;letter-spacing:-.03em;color:var(--ink)}
-.book-card .bk-meta{font-size:14px;font-weight:700;color:#6B7280}
-
 /* ===== Free tools ===== */
 .programs{background:var(--cream);border-top:1px solid var(--line)}
 .tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -602,7 +592,6 @@ select.inp{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.
   .num-item:last-child{padding-bottom:32px}
   .num-val{font-size:clamp(44px,11vw,62px)}
   .about-grid{grid-template-columns:1fr;gap:40px}
-  .books{grid-template-columns:1fr 1fr}
   .tool-grid{grid-template-columns:1fr}
   .ch-grid{grid-template-columns:1fr}
   .sec-head{gap:18px}
@@ -621,7 +610,6 @@ select.inp{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.
   .door-grid{grid-template-columns:1fr}
   .door{min-height:0}
   .door-sub,.door-desc{min-height:0}
-  .books{grid-template-columns:1fr}
   .tool-list{min-height:0}
   .hero-actions .btn{width:100%}
   .field-2{grid-template-columns:1fr 1fr}
@@ -860,19 +848,6 @@ select.inp{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.
               <div class="tl-body"><b>오프라인 강의 · 1:1 멘토링 · 임장챌린지</b><span>2027 임장챌린지(6월까지 전면 무료)를 준비하고 있습니다.</span></div>
             </li>
           </ul>
-
-          <div class="books">
-            <div class="book-card">
-              <span class="bk-tag">저자</span>
-              <span class="bk-title">입지 센스</span>
-              <span class="bk-meta">다산북스 · 베스트셀러</span>
-            </div>
-            <div class="book-card">
-              <span class="bk-tag">공저</span>
-              <span class="bk-title">부동산 투자 무작정 따라하기</span>
-              <span class="bk-meta">길벗</span>
-            </div>
-          </div>
         </div>
       </div>
     </div>
