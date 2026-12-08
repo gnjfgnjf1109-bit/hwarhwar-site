@@ -228,9 +228,10 @@ body.is-locked .menu-btn span:nth-child(2){transform:translateX(-50%) translateY
   align-self:end;min-width:0;
 }
 .hero-figure::before{
-  content:"";position:absolute;left:50%;top:6%;transform:translateX(-50%);
-  width:min(88%,430px);height:min(88%,430px);border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle,rgba(255,255,255,.20) 0%,rgba(255,255,255,.07) 48%,rgba(255,255,255,0) 72%);
+  content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:min(128%,560px);height:min(104%,650px);border-radius:50%;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 42%,rgba(255,255,255,.30) 0%,rgba(255,255,255,.18) 46%,rgba(255,255,255,0) 76%);
+  filter:blur(24px);
 }
 .hero-figure img{
   position:relative;z-index:1;
