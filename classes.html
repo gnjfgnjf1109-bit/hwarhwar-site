@@ -118,10 +118,9 @@ h2{font-size:clamp(26px,3.4vw,38px)}
 /* ===== 비교표 ===== */
 .cmp-wrap{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
 table.cmp{width:100%;border-collapse:collapse;table-layout:fixed}
-.cmp col.c1{width:21%}
-.cmp col.c2{width:39%}
-.cmp col.c3{width:20%}
-.cmp col.c4{width:20%}
+.cmp col.c1{width:24%}
+.cmp col.c2{width:52%}
+.cmp col.c3{width:24%}
 .cmp thead th{
   padding:13px clamp(14px,1.9vw,22px);text-align:left;
   font-size:13px;font-weight:700;color:var(--muted);letter-spacing:-.01em;
@@ -140,11 +139,6 @@ table.cmp{width:100%;border-collapse:collapse;table-layout:fixed}
 .r4 .name{color:#fff}
 .r4 .desc{color:rgba(255,255,255,.86)}
 
-.price{display:block;font-size:clamp(17px,1.5vw,20px);font-weight:800;letter-spacing:-.035em;line-height:1.3;color:var(--ink);white-space:nowrap}
-.price small{display:block;margin-top:3px;font-size:12.5px;font-weight:600;letter-spacing:-.01em;color:var(--muted)}
-.r4 .price{color:#fff}
-.r4 .price small{color:rgba(255,255,255,.56)}
-.tbd{font-size:15px;font-weight:600;color:var(--muted);white-space:nowrap}
 .badge-soon{
   display:inline-flex;align-items:center;justify-content:center;
   padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--soft);
@@ -179,10 +173,8 @@ table.cmp{width:100%;border-collapse:collapse;table-layout:fixed}
 .d-val li{position:relative;padding-left:16px}
 .d-val li::before{content:"✓";position:absolute;left:0;top:0;color:var(--hot);font-weight:700;font-size:13px}
 .d-foot{margin-top:auto;padding-top:18px}
-.d-price{display:flex;align-items:baseline;gap:7px;margin:0 0 12px;flex-wrap:wrap}
-.d-price b{font-size:clamp(22px,2.1vw,26px);font-weight:800;letter-spacing:-.035em;color:var(--ink);line-height:1.2}
-.d-price span{font-size:13px;font-weight:600;color:var(--muted)}
 .d-foot .btn{width:100%;min-height:52px}
+.d-hint{margin:0 0 12px;font-size:13px;font-weight:600;color:var(--muted);letter-spacing:-.01em;line-height:1.5}
 .d-soon{margin:auto 0 0;padding-top:18px;font-size:13.5px;font-weight:600;color:var(--muted);letter-spacing:-.01em;line-height:1.6}
 
 /* ===== 푸터 (index.html과 같은 소프트 푸터 · 같은 사업자 정보) ===== */
@@ -314,12 +306,11 @@ footer a:hover{color:var(--ink)}
       <div class="cmp-wrap">
         <table class="cmp">
           <caption class="sr-only">강의·멘토링 4단계 비교표</caption>
-          <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup>
+          <colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup>
           <thead>
             <tr>
               <th scope="col">단계</th>
               <th scope="col">프로그램</th>
-              <th scope="col">비용</th>
               <th scope="col">신청</th>
             </tr>
           </thead>
@@ -330,7 +321,6 @@ footer a:hover{color:var(--ink)}
                 <span class="name">특별강연</span>
               </td>
               <td data-label="프로그램"><p class="desc">가벼운 입문 · 시장 흐름과 입지 핵심 특강</p></td>
-              <td data-label="비용"><span class="tbd">추후 공지</span></td>
               <td class="c-cta" data-label="신청"><span class="badge-soon">안내 예정</span></td>
             </tr>
             <tr class="r2">
@@ -339,7 +329,6 @@ footer a:hover{color:var(--ink)}
                 <span class="name">정규 강의</span>
               </td>
               <td data-label="프로그램"><p class="desc">입지·대출·세금 체계적 커리큘럼</p></td>
-              <td data-label="비용"><span class="tbd">추후 공지</span></td>
               <td class="c-cta" data-label="신청"><span class="badge-soon">안내 예정</span></td>
             </tr>
             <tr class="r3">
@@ -348,7 +337,6 @@ footer a:hover{color:var(--ink)}
                 <span class="name">1:1 퀵 멘토링</span>
               </td>
               <td data-label="프로그램"><p class="desc">60분 1:1 집중 전화 상담 + 핵심 요약 피드백 자료 + 상담 후 30일 이내 후속 메일 질문 가능</p></td>
-              <td data-label="비용"><span class="price">1,100,000원<small>VAT 포함</small></span></td>
               <td class="c-cta" data-label="신청"><a class="btn pri" href="https://www.bujajido.com/web/106?wmod=detail&amp;idx=173" target="_blank" rel="noopener">신청하기 <span class="ar" aria-hidden="true">→</span></a></td>
             </tr>
             <tr class="r4">
@@ -357,13 +345,12 @@ footer a:hover{color:var(--ink)}
                 <span class="name">1:1 심층 멘토링</span>
               </td>
               <td data-label="프로그램"><p class="desc">전체 자산·중장기 로드맵 풀코스 대면 상담 + 피드백 자료 제공 + 1년간 훨훨과 직접 소통</p></td>
-              <td data-label="비용"><span class="price">3,300,000원<small>VAT 포함</small></span></td>
               <td class="c-cta" data-label="신청"><a class="btn light" href="https://www.bujajido.com/web/106?wmod=detail&amp;idx=165" target="_blank" rel="noopener">신청하기 <span class="ar" aria-hidden="true">→</span></a></td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p class="note">3단계·4단계 신청 버튼은 부자지도닷컴 신청 페이지로 연결됩니다.</p>
+      <p class="note">3단계·4단계 신청 버튼은 부자지도닷컴 신청 페이지로 연결되며, 비용 안내도 그곳에서 확인하실 수 있습니다.</p>
     </div>
   </section>
 
@@ -461,7 +448,7 @@ footer a:hover{color:var(--ink)}
               </div>
             </div>
             <div class="d-foot">
-              <p class="d-price"><b>1,100,000원</b><span>VAT 포함</span></p>
+              <p class="d-hint">비용 확인 · 신청은 부자지도닷컴에서</p>
               <a class="btn pri" href="https://www.bujajido.com/web/106?wmod=detail&amp;idx=173" target="_blank" rel="noopener">신청하기 <span class="ar" aria-hidden="true">→</span></a>
             </div>
           </div>
@@ -495,7 +482,7 @@ footer a:hover{color:var(--ink)}
               </div>
             </div>
             <div class="d-foot">
-              <p class="d-price"><b>3,300,000원</b><span>VAT 포함</span></p>
+              <p class="d-hint">비용 확인 · 신청은 부자지도닷컴에서</p>
               <a class="btn pri" href="https://www.bujajido.com/web/106?wmod=detail&amp;idx=165" target="_blank" rel="noopener">신청하기 <span class="ar" aria-hidden="true">→</span></a>
             </div>
           </div>
